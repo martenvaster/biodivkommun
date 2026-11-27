@@ -11,10 +11,10 @@
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 1.9</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Aktivitetskartläggning</div><h1 id="hero-title">Vad gör kommunen för den biologiska mångfalden?</h1><p id="hero-desc">Bedöm konkreta aktiviteter inom sju verksamhetsområden. Frågorna kan redigeras och kompletteras. Resultatet visar den relativa aktivitetsnivån i varje område – inte den ekologiska effekten.</p></section><div class="summary" id="metrics"></div><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 1.9 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
-<script src="actions.js?v=20261127-6"></script>
-<script src="persistence.js?v=20261127-3"></script>
+<header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.0</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Aktivitetskartläggning</div><h1 id="hero-title">Vad gör kommunen för den biologiska mångfalden?</h1><p id="hero-desc">Bedöm konkreta aktiviteter inom sju verksamhetsområden. Frågorna kan redigeras och kompletteras. Resultatet visar den relativa aktivitetsnivån i varje område – inte den ekologiska effekten.</p></section><div class="summary" id="metrics"></div><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 2.0 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<script src="actions.js?v=20261127-8"></script>
+<script src="persistence.js?v=20261127-8"></script>
 <script>
 'use strict';
 const STORAGE='biodiv-municipality-prototype-v1';
@@ -66,11 +66,12 @@ q('c3','Konkreta naturvårdsinsatser genomförs med föreningar, företag eller 
 q('c4','Naturvårdsprojekt genomförs tillsammans med andra kommuner eller regionala aktörer','Exempelvis avrinningsområdesvisa samarbeten eller insatser över kommungränser.','extent')]}];
 const clone=x=>JSON.parse(JSON.stringify(x));
 const baseActions=Array.isArray(window.BIODIV_ACTIONS)?window.BIODIV_ACTIONS:[];
-function initial(){return {version:2,areas:clone(defaults),answers:{},actionEdits:{},extraActions:[],selectedArea:'knowledge',tab:'survey',editId:null,municipality:'',modified:new Date().toISOString()};}
+function initial(){return {version:2,areas:clone(defaults),answers:{},actionEdits:{},extraActions:[],hiddenActionIds:[],selectedArea:'knowledge',tab:'survey',editId:null,municipality:'',modified:new Date().toISOString()};}
 let state=loadPersistedState();
 if(!state.answers)state.answers={};
 if(!state.actionEdits||typeof state.actionEdits!=='object')state.actionEdits={};
 if(!Array.isArray(state.extraActions))state.extraActions=[];
+if(!Array.isArray(state.hiddenActionIds))state.hiddenActionIds=[];
 state.areas.forEach(a=>a.questions.forEach(q=>{q.options=[...COMMON_OPTIONS];}));
 state.version=3;
 if(!state.tab)state.tab='survey';
@@ -117,11 +118,11 @@ function generateTestAnswers(){
 function renderResults(main){const p=el('section','panel');p.append(el('div','eyebrow','Sammanställning'),el('h2','','Kommunens aktivitetsprofil'),el('p','muted','Resultaten jämför områden inom samma kommun. Genomsnittet avser bara frågor med poäng 0–3; obesvarade frågor, ”Vet ej” och ”Ej tillämpligt” undantas. Ett högt värde visar bred eller frekvent aktivitet, inte uppmätt ekologisk effekt.'));const chart=el('div','result-rows');const rankedAreas=[...state.areas].sort((a,b)=>{const x=stats(a).avg,y=stats(b).avg;return (x===null?Infinity:x)-(y===null?Infinity:y);});rankedAreas.forEach(a=>{const st=stats(a),r=el('div','result-row'),name=el('span','result-area-name',a.name),bg=el('div','barbg'),bar=el('div','bar'),value=st.avg===null?'—':Math.round(st.avg/3*100)+' %';bar.style.width=st.avg===null?'0%':(st.avg/3*100)+'%';bg.append(bar);const act=btn('Se åtgärdsförslag →',()=>showActions(a.id),'primary result-action');r.append(name,bg,el('span','score',value),act);chart.append(r);});p.append(chart);p.append(el('p','muted small','Resultatet påverkas av hur många och vilka frågor som ingår. Jämför därför också antalet besvarade frågor.'));main.append(p);const sorted=state.areas.map(a=>({...stats(a),name:a.name})).filter(s=>s.avg!==null).sort((x,y)=>x.avg-y.avg);const box=el('section','panel');box.append(el('h2','','Styrkor och utvecklingsområden'));if(sorted.length===0)box.append(el('div','empty','Besvara några frågor i kartläggningen för att se profilen.'));else{const cols=el('div','two'),low=el('div'),high=el('div');low.append(el('h3','','Lägre aktivitetsnivå'));high.append(el('h3','','Högre aktivitetsnivå'));sorted.slice(0,Math.min(3,sorted.length)).forEach(x=>low.append(el('p','small',x.name+' · '+Math.round(x.avg/3*100)+' % ('+x.rated+' bedömda frågor)')));[...sorted].reverse().slice(0,Math.min(3,sorted.length)).forEach(x=>high.append(el('p','small',x.name+' · '+Math.round(x.avg/3*100)+' % ('+x.rated+' bedömda frågor)')));cols.append(low,high);box.append(cols);}box.append(el('div','notice','Nästa utvecklingssteg: koppla utvecklingsområdena till förslag om styrning, ansvar, processer, kompetens och uppföljning. Den funktionen är inte implementerad i den här prototypen.'));main.append(box);const tools=el('section','panel'),t=el('div','tools');t.append(btn('Exportera resultat (CSV)',exportCSV,'primary'));t.append(btn('Slumpa fram testresultat',generateTestAnswers));t.append(btn('Skriv ut resultat',()=>window.print()));tools.append(t);main.append(tools);}
 
 function showActions(areaId){state.selectedArea=areaId;state.tab='actions';state.editId=null;save();render();window.scrollTo({top:0,behavior:'smooth'});}
-function getActions(aid){return [...baseActions,...state.extraActions].filter(x=>x.area===aid).map(x=>({...x,...(state.actionEdits[x.id]||{})}));}
+function getActions(aid){const hidden=new Set(state.hiddenActionIds||[]);return [...baseActions,...state.extraActions].filter(x=>x.area===aid&&!hidden.has(x.id)).map(x=>({...x,...(state.actionEdits[x.id]||{})}));}
 function actionScore(act){const vals=(act.questionIds||[]).map(qid=>state.answers[qid]).filter(Number.isInteger);return vals.length?vals.reduce((x,y)=>x+y,0)/vals.length:null;}
 function renderActions(main){
 const a=area();const panel=el('section','panel');panel.append(el('div','eyebrow','Åtgärdsförslag · '+a.name),el('h2','','Så kan arbetet utvecklas'),el('p','muted','Förslagen beskriver organisatoriska förutsättningar: styrning, ansvar, kompetens, rutiner, mallar, överenskommelser och uppföljning. Källfältet visar vad som kan knytas till den genomgångna litteratursyntesen eller kommunenkäten; tomt fält betyder att stöd saknas i dessa underlag. Låga poäng i kopplade frågor visas först – som vägledning, inte som automatisk bedömning.'));
-const bar=el('div','tools');bar.append(btn('← Till kartläggningen',()=>{state.tab='survey';save();render();}));bar.append(btn('+ Lägg till åtgärdsförslag',()=>addAction(a.id),'primary'));panel.append(bar);main.append(panel);
+const bar=el('div','tools');bar.append(btn('← Till kartläggningen',()=>{state.tab='survey';save();render();}));bar.append(btn('+ Lägg till åtgärdsförslag',()=>addAction(a.id),'primary'));if(baseActions.some(x=>x.area===a.id&&(state.hiddenActionIds||[]).includes(x.id)))bar.append(btn('Visa borttagna åtgärder',()=>showHiddenActions(a.id)));panel.append(bar);main.append(panel);
 let actions=getActions(a.id).sort((x,y)=>{const sx=actionScore(x),sy=actionScore(y);return (sx===null?10:sx)-(sy===null?10:sy);});
 if(!actions.length)main.append(el('div','empty','Inga åtgärder kopplade till detta område ännu.'));
 actions.forEach((act,i)=>{
@@ -132,10 +133,32 @@ if(act.examples){const ex=el('p','small muted','Stöd i granskat underlag: '+act
 if(state.editId===act.id){const edit=el('div','editform');edit.append(el('div','edit-badge','Redigera åtgärd – ändringar sparas automatiskt i din webbläsare'));const field=(label,value,handler,multi=false)=>{edit.append(el('label','',label));const inp=el(multi?'textarea':'input');inp.value=value||'';inp.oninput=()=>{handler(inp.value);save();};edit.append(inp);};
 const getEdit=()=>{if(!state.actionEdits[act.id])state.actionEdits[act.id]={};return state.actionEdits[act.id];};
 field('Åtgärdsrubrik',act.title,v=>getEdit().title=v);field('Genomförande',act.description,v=>getEdit().description=v,true);field('Kategori',act.category,v=>getEdit().category=v);field('Stöd / källa (lämna tomt om ej belagt)',act.examples,v=>getEdit().examples=v,true);field('Kopplade fråge-ID, separerade med kommatecken',act.questionIds.join(', '),v=>getEdit().questionIds=v.split(',').map(x=>x.trim()).filter(Boolean));const buttons=el('div','tools');buttons.style.marginTop='14px';buttons.append(btn('Klar – visa åtgärden',()=>{state.editId=null;save();render();notify('Ändringarna har sparats lokalt.');},'primary'));if(baseActions.some(x=>x.id===act.id)&&state.actionEdits[act.id])buttons.append(btn('Återställ ursprunglig åtgärd',()=>{if(!confirm('Återställa denna åtgärds rubrik, beskrivning och källfält till grundversionen?'))return;saveLocalVersion(state,'Före återställning av åtgärd');delete state.actionEdits[act.id];state.editId=null;save();render();},'danger'));
-if(state.extraActions.some(x=>x.id===act.id))buttons.append(btn('Ta bort åtgärd',()=>{if(confirm('Ta bort denna åtgärd?')){state.extraActions=state.extraActions.filter(x=>x.id!==act.id);delete state.actionEdits[act.id];state.editId=null;save();render();}},'danger'));edit.append(buttons);card.append(edit);}
+buttons.append(btn('Ta bort åtgärd',()=>{const isBase=baseActions.some(x=>x.id===act.id);if(!confirm(isBase?'Dölja denna åtgärd från listan? Din redigerade text sparas och åtgärden kan återställas via Visa borttagna åtgärder.':'Ta bort din tillagda åtgärd? En versionskopia sparas först.'))return;saveLocalVersion(state,'Före borttagning av åtgärd');if(isBase){if(!state.hiddenActionIds.includes(act.id))state.hiddenActionIds.push(act.id);}else{state.extraActions=state.extraActions.filter(x=>x.id!==act.id);delete state.actionEdits[act.id];}state.editId=null;save();render();notify('Åtgärden har tagits bort från listan.');},'danger'));edit.append(buttons);card.append(edit);}
 card.classList.add('action-card');main.append(card);
 });const end=el('section','panel');end.style.marginTop='18px';end.append(el('p','small muted','Klicka på Redigera vid en åtgärd för att ändra rubrik, genomförande, kategori, källstöd eller frågekoppling. Dina ändringar sparas automatiskt och behålls vid uppdateringar av webbplatsen. Exportera JSON via Hantera frågor & data för säkerhetskopia.'));main.append(end);
 }
+function showHiddenActions(areaId){
+ const hidden=baseActions.filter(x=>x.area===areaId&&(state.hiddenActionIds||[]).includes(x.id));
+ const main=document.getElementById('main');main.replaceChildren();
+ const p=el('section','panel');
+ p.append(el('h2','','Borttagna åtgärder'),el('p','muted','Åtgärderna är dolda, inte raderade. Dina egna redigeringar finns kvar och visas igen om du återställer dem.'));
+ p.append(btn('← Till åtgärdsförslag',()=>{state.tab='actions';render();},'primary'));
+ main.append(p);
+ hidden.forEach(base=>{
+  const edit=state.actionEdits[base.id]||{};
+  const card=el('section','panel');
+  card.append(el('h3','',typeof edit.title==='string'?edit.title:base.title));
+  card.append(el('p','small muted',typeof edit.description==='string'?edit.description:base.description));
+  card.append(btn('Återställ åtgärden',()=>{
+   saveLocalVersion(state,'Före återställning av dold åtgärd');
+   state.hiddenActionIds=state.hiddenActionIds.filter(id=>id!==base.id);
+   save();showHiddenActions(areaId);notify('Åtgärden är återställd med dina redigeringar.');
+  },'primary'));
+  main.append(card);
+ });
+ if(!hidden.length)main.append(el('div','empty','Inga dolda åtgärder finns kvar i detta område.'));
+}
+
 function addAction(areaId){const id='newaction_'+Date.now()+'_'+Math.random().toString(36).slice(2,6);state.extraActions.push({id,area:areaId,title:'Ny åtgärd',description:'Beskriv konkret vad verksamheten behöver göra och hur det ska genomföras.',questionIds:[],examples:'',category:'Egen åtgärd'});state.editId=id;state.tab='actions';save();render();}
 
 
@@ -200,7 +223,7 @@ function download(filename,content,type){const blob=new Blob([content],{type}),u
 function exportJSON(){download('biologisk-mangfald-kartlaggning.json',JSON.stringify({...state,editId:null,tab:'survey'},null,2),'application/json;charset=utf-8');notify('JSON-säkerhetskopia skapad.');}
 function csvCell(v){return '"'+String(v??'').replaceAll('"','""')+'"';}
 function exportCSV(){let rows=[['Kommun','Område','Fråga-ID','Aktivitet','Svar','Poäng','Maxpoäng']];state.areas.forEach(a=>a.questions.forEach(q=>{let val=state.answers[q.id],answer=Number.isInteger(val)?q.options[val]:val==='unknown'?'Vet ej':val==='na'?'Ej tillämpligt':'Ej besvarad';rows.push([state.municipality||'',a.name,q.id,q.title,answer,Number.isInteger(val)?val:'',3]);}));download('biologisk-mangfald-resultat.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');notify('CSV exporterad.');}
-document.getElementById('import-file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.areas)||!obj.areas.length||!obj.areas.every(a=>typeof a.id==='string'&&typeof a.name==='string'&&Array.isArray(a.questions)&&a.questions.every(q=>typeof q.id==='string'&&typeof q.title==='string'&&Array.isArray(q.options)&&(q.options.length===4||q.options.length===5)&&q.options.every(x=>typeof x==='string'))))throw Error('Ogiltig filstruktur');if(!confirm('Importen ersätter frågor och svar i den här webbläsaren. Fortsätta?'))return;saveLocalVersion(state,'Före import');state={...initial(),...obj,tab:'survey',editId:null,selectedArea:obj.areas[0].id};if(obj.version!==2&&obj.version!==3){Object.keys(state.answers).forEach(id=>{if(Number.isInteger(state.answers[id]))delete state.answers[id];});}state.areas.forEach(a=>a.questions.forEach(question=>{question.options=[...COMMON_OPTIONS];}));state.version=3;if(!state.actionEdits)state.actionEdits={};if(!state.extraActions)state.extraActions=[];save();render();notify('Frågor, åtgärder och svar importerade.');}catch(err){alert('Kunde inte importera filen: '+err.message);}finally{e.target.value='';}});
+document.getElementById('import-file').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj||!Array.isArray(obj.areas)||!obj.areas.length||!obj.areas.every(a=>typeof a.id==='string'&&typeof a.name==='string'&&Array.isArray(a.questions)&&a.questions.every(q=>typeof q.id==='string'&&typeof q.title==='string'&&Array.isArray(q.options)&&(q.options.length===4||q.options.length===5)&&q.options.every(x=>typeof x==='string'))))throw Error('Ogiltig filstruktur');if(!confirm('Importen ersätter frågor och svar i den här webbläsaren. Fortsätta?'))return;saveLocalVersion(state,'Före import');state={...initial(),...obj,tab:'survey',editId:null,selectedArea:obj.areas[0].id};if(obj.version!==2&&obj.version!==3){Object.keys(state.answers).forEach(id=>{if(Number.isInteger(state.answers[id]))delete state.answers[id];});}state.areas.forEach(a=>a.questions.forEach(question=>{question.options=[...COMMON_OPTIONS];}));state.version=3;if(!state.actionEdits)state.actionEdits={};if(!state.extraActions)state.extraActions=[];if(!Array.isArray(state.hiddenActionIds))state.hiddenActionIds=[];save();render();notify('Frågor, åtgärder och svar importerade.');}catch(err){alert('Kunde inte importera filen: '+err.message);}finally{e.target.value='';}});
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.editId=null;save();render();window.scrollTo({top:0,behavior:'smooth'});}));
 render();
 </script>
