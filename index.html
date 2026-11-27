@@ -16,7 +16,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 3.2 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 3.3 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="actions.js?v=20261127-8"></script>
 <script src="persistence.js?v=20261127-8"></script>
 <script>
@@ -29,7 +29,7 @@ const scaleProjects=['Inte i några relevanta projekt','I enstaka relevanta proj
 const scaleAreas=['Inga sådana insatser','Enstaka insatser','Insatser på flera platser','Insatser på många lämpliga platser','Insatser genomförs brett och återkommande där det är lämpligt'];
 function q(id,title,detail,scale='extent'){return {id,title,detail,options:[...COMMON_OPTIONS]};}
 const defaults=[
-{id:'knowledge',name:'Kunskap och underlag',intro:'Vilka natur- och miljöunderlag finns tillgängliga? Vi frågar inte hur ofta de används.',questions:[
+{id:'knowledge',name:'Övergripande kunskap och underlag',intro:'Vilka natur- och miljöunderlag finns tillgängliga? Vi frågar inte hur ofta de används.',questions:[
 q('k1','Naturvärden och arter finns kartlagda','Exempelvis naturvärdesinventeringar, artinventeringar eller sammanställningar av värdefulla livsmiljöer.','presence'),
 q('k2','Ekologiska spridningssamband finns analyserade','Exempelvis habitatnätverk, spridningsstråk, barriärer och samband för relevanta naturtyper eller arter.','presence'),
 q('k3','Restaureringsmöjligheter finns kartlagda','Exempelvis potential för våtmarksåterställning, vattendragsrestaurering, ängsmiljöer eller åtgärder för ekologiska samband.','presence'),
