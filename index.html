@@ -24,7 +24,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 3.6 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 3.7 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="actions.js?v=20261127-23"></script>
 <script src="persistence.js?v=20261127-8"></script>
 <script>
@@ -208,35 +208,37 @@ function getActions(aid){const hidden=new Set(state.hiddenActionIds||[]);return 
 function actionScore(act){const vals=(act.questionIds||[]).map(qid=>state.answers[qid]).filter(Number.isInteger);return vals.length?vals.reduce((x,y)=>x+y,0)/vals.length:null;}
 const ACTION_GROUPS={
 knowledge:[
-['Naturdata och kunskapsförvaltning',['a1','a5','a40']],
-['Inventeringar och ekologiska analyser',['a2','a4','a39','newaction_1795780699087_0lt8']],
-['Prioritering av naturvårdsinsatser',['a3']]],
+['Behov och prioritering av kunskapsunderlag',['a39','a3']],
+['Gemensam naturdatamiljö och informationsförvaltning',['a1','a5','a40']],
+['Ekologiska analyser och grönstruktur',['a2','a4']],
+['Kompetensutveckling och kunskapsöverföring',['newaction_1795780699087_0lt8']]],
 planning:[
-['Styrning och kompetens i planprocessen',['a41','a42']],
-['Naturhänsyn och beslutsunderlag',['a6','a8','a10']],
-['Grönstruktur och grönblå lösningar',['a7','a9']]],
+['Uppdrag och ekologisk kompetens i planeringen',['a41','a42']],
+['Naturhänsyn i planprocess och beslut',['a6','a8','a10']],
+['Grönstruktur och samordnad projektering',['a7','a9']]],
 land:[
-['Riktlinjer och krav vid markanvisning',['a11','a12','a43','a44']],
-['Ansvar och naturhänsyn under genomförandet',['a13','a15']],
+['Markanvisningar, riktlinjer och ekologiska krav',['a11','a12','a43','a44']],
+['Ansvar och naturhänsyn i genomförandet',['a13','a15']],
 ['Avtal och uppföljning av naturåtgärder',['a14']]],
 property:[
-['Fastighetsuppdrag, ägardirektiv och resurser',['a20','a45','a46']],
-['Ekologiska krav i byggprojekt',['a16','a17']],
-['Utveckling och förvaltning av fastigheter',['a18','a19']]],
+['Ägarstyrning, fastighetsuppdrag och resurser',['a20','a45','a46']],
+['Ekologiska krav i kommunala byggprojekt',['a16','a17']],
+['Befintliga fastigheter, drift och uppföljning',['a18','a19']]],
 parks:[
-['Styrning och planering av parkskötseln',['a24','a47']],
-['Naturvårdande skötsel och habitat',['a21','a22','a25']],
-['Gröna och blå anläggningar',['a23','a27','a48']],
-['Kommunikation med invånare',['a26']]],
+['Uppdrag och mandat för naturvårdande parkskötsel',['a47']],
+['Gemensam årsplanering och samordning',['a24','a48']],
+['Naturvårdande skötsel och habitatstrukturer',['a21','a22','a25']],
+['Plantering och grönblå anläggningar',['a23','a27']],
+['Kommunikation om skötselåtgärder',['a26']]],
 forest:[
-['Styrning och ansvar för kommunens naturmark',['a49','a50']],
-['Skogsförvaltning',['a28','newaction_1795788128383_aih5']],
-['Restaurering och naturvårdande hävd',['a29','a30','a33']],
+['Mål, mandat och ansvar för kommunens naturmark',['a49','a50']],
+['Skogsbruksuppdrag och kompetens i skogsförvaltningen',['a28','newaction_1795788128383_aih5']],
+['Restaureringsprojekt och naturvårdande hävd',['a29','a30','a33']],
 ['Markförvärv och områdesskydd',['a31','a32']]],
 partners:[
-['Intern samordning mellan verksamheter',['a52']],
-['Samverkan med markägare och lokala aktörer',['a34','a36','a37']],
-['Finansiering och mandat för gemensamma projekt',['a35','a51','a53']],
+['Mål och intern samordning',['a51','a52']],
+['Markägarkontakter och lokal samverkan',['a34','a37']],
+['Samverkansprojekt, mandat och finansiering',['a35','a36','a53']],
 ['Samverkan över kommungränser',['a38']]]
 };
 function renderActions(main){
