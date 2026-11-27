@@ -24,7 +24,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 3.7 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 3.8 (2026-11-27) · Redigeringar sparas lokalt · Ingen automatisk överföring till GitHub</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="actions.js?v=20261127-23"></script>
 <script src="persistence.js?v=20261127-8"></script>
 <script>
@@ -208,10 +208,10 @@ function getActions(aid){const hidden=new Set(state.hiddenActionIds||[]);return 
 function actionScore(act){const vals=(act.questionIds||[]).map(qid=>state.answers[qid]).filter(Number.isInteger);return vals.length?vals.reduce((x,y)=>x+y,0)/vals.length:null;}
 const ACTION_GROUPS={
 knowledge:[
-['Behov och prioritering av kunskapsunderlag',['a39','a3']],
-['Gemensam naturdatamiljö och informationsförvaltning',['a1','a5','a40']],
-['Ekologiska analyser och grönstruktur',['a2','a4']],
-['Kompetensutveckling och kunskapsöverföring',['newaction_1795780699087_0lt8']]],
+['Behov, planering och ekologiska analyser',['a39','a4','a2']],
+['Förvaltning av naturdata i GIS',['a1','a5','a40']],
+['Prioritering av restaureringsobjekt',['a3']],
+['Kompetensutveckling',['newaction_1795780699087_0lt8']]],
 planning:[
 ['Uppdrag och ekologisk kompetens i planeringen',['a41','a42']],
 ['Naturhänsyn i planprocess och beslut',['a6','a8','a10']],
