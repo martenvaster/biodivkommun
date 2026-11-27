@@ -66,50 +66,27 @@ function applyEditableConfig(cfg){
  st.hiddenActionIds=cfg&&Array.isArray(cfg.hiddenActionIds)?cfg.hiddenActionIds:[];
  return st;
 }
+/* GitHub is the only source of published questions and action recommendations.
+   Legacy editor data stays in localStorage as a backup, but is not applied on load.
+   Only respondent answers and view metadata remain local. */
 function loadPersistedState(){
- const config=readStoredJSON(BIODIV_CONFIG_KEY,null);
- if(config&&config.schema===3){
-  const st=applyEditableConfig(config);
-  const answers=readStoredJSON(BIODIV_ANSWERS_KEY,{});
-  const meta=readStoredJSON(BIODIV_META_KEY,{});
-  st.answers=answers&&typeof answers==='object'?answers:{};
-  if(typeof meta.municipality==='string')st.municipality=meta.municipality;
-  if(st.areas.some(a=>a.id===meta.selectedArea))st.selectedArea=meta.selectedArea;
-  st.modified=meta.modified||st.modified;
-  return st;
+ const st=initial();
+ let answers=readStoredJSON(BIODIV_ANSWERS_KEY,null);
+ if(!answers||typeof answers!=='object'||Array.isArray(answers)){
+  const legacy=readStoredJSON(STORAGE,null);
+  answers=legacy&&legacy.answers&&typeof legacy.answers==='object'?legacy.answers:{};
  }
- // Läs den tidigare prototypens data en gång, och behåll originalet som säkerhetskopia.
- const oldRaw=localStorage.getItem(STORAGE);
- if(!oldRaw)return initial();
- try{
-  const old=JSON.parse(oldRaw);
-  if(!old||!Array.isArray(old.areas))return initial();
-  if(!localStorage.getItem(BIODIV_LEGACY_BACKUP))localStorage.setItem(BIODIV_LEGACY_BACKUP,oldRaw);
-  const cfg={schema:3,areaEdits:makeQuestionOverrides(old.areas),actionEdits:old.actionEdits||{},extraActions:old.extraActions||[],hiddenActionIds:Array.isArray(old.hiddenActionIds)?old.hiddenActionIds:[]};
-  const st=applyEditableConfig(cfg);
-  st.answers=old.answers&&typeof old.answers==='object'?old.answers:{};
-  if(old.version!==2){for(const id of Object.keys(st.answers)){if(Number.isInteger(st.answers[id]))delete st.answers[id];}}
-  st.municipality=old.municipality||'';
-  if(st.areas.some(a=>a.id===old.selectedArea))st.selectedArea=old.selectedArea;
-  st.modified=old.modified||st.modified;
-  localStorage.setItem(BIODIV_CONFIG_KEY,JSON.stringify(cfg));
-  localStorage.setItem(BIODIV_ANSWERS_KEY,JSON.stringify(st.answers));
-  localStorage.setItem(BIODIV_META_KEY,JSON.stringify({municipality:st.municipality,selectedArea:st.selectedArea,modified:st.modified}));
-  return st;
- }catch(e){return initial();}
+ st.answers=answers;
+ const meta=readStoredJSON(BIODIV_META_KEY,{});
+ if(typeof meta.municipality==='string')st.municipality=meta.municipality;
+ if(st.areas.some(a=>a.id===meta.selectedArea))st.selectedArea=meta.selectedArea;
+ st.modified=meta.modified||st.modified;
+ return st;
 }
-let previousConfigText='',historyTimer=null;
 function writePersistedState(st){
  st.modified=new Date().toISOString();
- const cfgText=JSON.stringify(extractEditableConfig(st));
- localStorage.setItem(BIODIV_CONFIG_KEY,cfgText);
  localStorage.setItem(BIODIV_ANSWERS_KEY,JSON.stringify(st.answers||{}));
  localStorage.setItem(BIODIV_META_KEY,JSON.stringify({municipality:st.municipality||'',selectedArea:st.selectedArea,modified:st.modified}));
- if(previousConfigText!==cfgText){
-   previousConfigText=cfgText;
-   clearTimeout(historyTimer);
-   historyTimer=setTimeout(()=>{try{saveLocalVersion(st,'Automatisk version');}catch(e){}},1600);
- }
 }
 function saveLocalVersion(st,label='Sparad version'){
  const all=readStoredJSON(BIODIV_HISTORY_KEY,[]);
