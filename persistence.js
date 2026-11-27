@@ -34,7 +34,7 @@ function makeQuestionOverrides(areas){
  return data;
 }
 function extractEditableConfig(st){
- return {schema:3,areaEdits:makeQuestionOverrides(st.areas),actionEdits:st.actionEdits||{},extraActions:st.extraActions||[]};
+ return {schema:3,areaEdits:makeQuestionOverrides(st.areas),actionEdits:st.actionEdits||{},extraActions:st.extraActions||[],hiddenActionIds:Array.isArray(st.hiddenActionIds)?st.hiddenActionIds:[]};
 }
 function applyEditableConfig(cfg){
  const st=initial();
@@ -63,6 +63,7 @@ function applyEditableConfig(cfg){
  }
  st.actionEdits=cfg&&cfg.actionEdits&&typeof cfg.actionEdits==='object'?cfg.actionEdits:{};
  st.extraActions=cfg&&Array.isArray(cfg.extraActions)?cfg.extraActions:[];
+ st.hiddenActionIds=cfg&&Array.isArray(cfg.hiddenActionIds)?cfg.hiddenActionIds:[];
  return st;
 }
 function loadPersistedState(){
@@ -84,7 +85,7 @@ function loadPersistedState(){
   const old=JSON.parse(oldRaw);
   if(!old||!Array.isArray(old.areas))return initial();
   if(!localStorage.getItem(BIODIV_LEGACY_BACKUP))localStorage.setItem(BIODIV_LEGACY_BACKUP,oldRaw);
-  const cfg={schema:3,areaEdits:makeQuestionOverrides(old.areas),actionEdits:old.actionEdits||{},extraActions:old.extraActions||[]};
+  const cfg={schema:3,areaEdits:makeQuestionOverrides(old.areas),actionEdits:old.actionEdits||{},extraActions:old.extraActions||[],hiddenActionIds:Array.isArray(old.hiddenActionIds)?old.hiddenActionIds:[]};
   const st=applyEditableConfig(cfg);
   st.answers=old.answers&&typeof old.answers==='object'?old.answers:{};
   if(old.version!==2){for(const id of Object.keys(st.answers)){if(Number.isInteger(st.answers[id]))delete st.answers[id];}}
