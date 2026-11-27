@@ -62,7 +62,7 @@ q('c3','Konkreta naturvårdsinsatser genomförs med föreningar, företag eller 
 q('c4','Naturvårdsprojekt genomförs tillsammans med andra kommuner eller regionala aktörer','Exempelvis avrinningsområdesvisa samarbeten eller insatser över kommungränser.','extent')]}];
 const clone=x=>JSON.parse(JSON.stringify(x));
 const baseActions=Array.isArray(window.BIODIV_ACTIONS)?window.BIODIV_ACTIONS:[];
-function initial(){return {version:2,areas:clone(defaults),answers:{},selectedArea:'knowledge',tab:'survey',editId:null,municipality:'',modified:new Date().toISOString()};}
+function initial(){return {version:2,areas:clone(defaults),answers:{},actionEdits:{},extraActions:[],selectedArea:'knowledge',tab:'survey',editId:null,municipality:'',modified:new Date().toISOString()};}
 let state;try{state=JSON.parse(localStorage.getItem(STORAGE));if(!state||!Array.isArray(state.areas))throw Error('bad');}catch{state=initial();}
 if(!state.answers)state.answers={};if(!state.actionEdits||typeof state.actionEdits!=='object')state.actionEdits={};if(!Array.isArray(state.extraActions))state.extraActions=[];
 // Migrera tidigare lokalt sparade frågor och svar från 0–4 till gemensam skala 0–3.
