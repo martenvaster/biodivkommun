@@ -1,34 +1,34 @@
 # Biologisk mångfald – kommunal aktivitetskartläggning
 
-Första prototypen av en statisk webbapp för GitHub Pages. Ingen inloggning eller server krävs.
+Statisk prototyp för GitHub Pages: https://martenvaster.github.io/biodivkommun/
 
-## Kom igång med GitHub Pages
+## Funktioner
 
-1. Skapa ett nytt **public** GitHub-repository, exempelvis `biologisk-mangfald`.
-2. Lägg filen `index.html` i repositoryts rot på grenen `main`.
-3. Gå till **Settings → Pages**, välj **Deploy from a branch**, gren `main`, mapp `/ (root)` och spara.
-4. Öppna webbplatsen på `https://DITT-GITHUB-NAMN.github.io/biologisk-mangfald/`.
+- Sju kartläggningsområden med 32 grundfrågor, plus möjlighet att lägga till egna frågor.
+- Gemensam svarsskala: 0 **Inte uppfyllt**, 1 **Delvis uppfyllt**, 2 **Uppfyllt till stor del**, 3 **Helt uppfyllt**, samt **Vet ej** och **Ej tillämpligt**.
+- Relativ aktivitetsprofil per verksamhetsområde.
+- **Se åtgärdsförslag** per område, med redigerbara förslag och möjlighet att lägga till nya.
+- **Slumpa fram testresultat** för att prova resultat och åtgärdsdel.
+- Export/import av JSON och export av svar till CSV.
 
-Det går också att dubbelklicka på `index.html` för att testa den lokalt.
+## Så fungerar lagringen från version 1.4
 
-## Det som ingår
+Grundfrågor ligger i `index.html` och grundåtgärder i `actions.js`. De kan uppdateras via GitHub utan att användarens egna ändringar ska ersättas.
 
-- Sju kartläggningsområden, sammanlagt 32 initiala aktiviteter.
-- Bedömning 0–4 med områdesanpassade svarstexter, plus `Vet ej` och `Ej tillämpligt` som inte räknas som 0.
-- Redigering av rubrik, beskrivning och samtliga fem poängsatta svarsalternativ.
-- Möjlighet att lägga till, flytta och ta bort frågor samt redigera områdesrubriker.
-- Automatiskt sparade svar och frågeändringar via webbläsarens `localStorage`.
-- Export/import av hela kartläggningen som JSON och export av resultat som CSV.
-- Relativ aktivitetsprofil per verksamhetsområde (normaliserat 0–100 %).
+Webbplatsen lagrar i stället **bara användarens avvikelser** från grundfrågorna i `localStorage`, separat från svaren. När sidan öppnas byggs frågekatalogen upp med GitHubs aktuella grundversion och därefter läggs de lokala ändringarna ovanpå. Det går att:
+- jämföra egna formuleringar med grundversionen under **Hantera frågor & data → Jämför med grundversion**;
+- återställa enskilda frågetexter till grundversionen;
+- spara och återställa lokala versionskopior;
+- exportera hela kartläggningen som JSON för säkerhetskopiering.
 
-## Viktig begränsning för lagring
+Första gången version 1.4 öppnas på en webbläsare som redan använt den gamla prototypen görs en migrering. En separat kopia av den gamla lagringsposten behålls och kan exporteras under **Hantera frågor & data**.
 
-Ändringar lagras **enbart i den aktuella webbläsaren på den aktuella enheten**. De läggs **inte automatiskt** i GitHub-repositoryt och synkroniseras inte mellan personer. Privat läge, rensad webbplatsdata eller byte av webbläsare kan radera ändringarna. Använd därför **Exportera allt som JSON** för säkerhetskopiering. Importera samma fil på annan enhet för att fortsätta.
+**Begränsning:** All lagring sker fortfarande i den aktuella webbläsaren, inte i GitHub. Versionskopior i samma webbläsare försvinner också om webbplatsens data rensas. Använd export till JSON för en säker kopia. Inkognitoläge är olämpligt för redigeringar som ska sparas över tid.
 
-En senare version kan använda en molndatabas eller behörighetsstyrd serverlagring för gemensam kommunal kartläggning. Undvik att lägga in sekretessbelagd information i en offentlig GitHub Pages-app.
+## Publicera
 
-## Modellen
+`index.html`, `actions.js` och `persistence.js` måste ligga tillsammans i repositoryts rot. Aktivera GitHub Pages genom **Settings → Pages → Deploy from a branch → main / (root)**.
 
-De två ursprungliga självskattningsområdena politisk styrning och övergripande organisation ingår inte i aktivitetskartläggningen. De ska i en senare fas användas som grund för systeminriktade åtgärdsförslag. Resultatet är en **relativ aktivitetsprofil**, inte ett mått på ekologisk effekt.
+## Metod
 
-Fråge- och svarstexter är ett första arbetsutkast. De ska prövas och revideras gemensamt innan eventuell bred användning.
+Kartläggningen mäter aktiviteter, inte ekologisk effekt. Politisk styrning och övergripande organisation bedöms inte som egna kartläggningsområden utan används i åtgärdsförslagen för de olika verksamheterna.
