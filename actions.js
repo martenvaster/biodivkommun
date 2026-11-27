@@ -448,5 +448,209 @@ window.BIODIV_ACTIONS = [
     ],
     "examples": "Litteraturgenomgången: Landskapsbaserad markförvaltning över kommungränser. Enkäten: Trosa (kommunöverskridande vattenvårdssamverkan).",
     "category": "Landskapssamverkan"
+  },
+  {
+    "id": "a39",
+    "area": "knowledge",
+    "title": "Fastställ mål för kommunens ekologiska kunskapsförsörjning",
+    "description": "Besluta vilka naturunderlag som kommunen ska hålla aktuella och för vilka geografiska områden och frågeställningar. För in prioriteringarna i ansvarig verksamhetsplan eller ett uppdrag om kunskapsförsörjning. Ange när kunskapsluckor ska identifieras och hur behoven ska vägas mot andra utredningsuppdrag.",
+    "questionIds": [
+      "k1",
+      "k2",
+      "k3",
+      "k4"
+    ],
+    "examples": "Litteratursyntesen, Styrning: kommunövergripande strategi och mål i verksamhetsplaner. Litteratursyntesen, Kunskap och underlag: kommunövergripande natur- och konnektivitetskarta.",
+    "category": "Mål och verksamhetsstyrning"
+  },
+  {
+    "id": "a40",
+    "area": "knowledge",
+    "title": "Ge ansvarig funktion mandat och resurser att förvalta naturunderlag",
+    "description": "Peka ut en ansvarig funktion för att beställa, kvalitetssäkra, uppdatera och tillgängliggöra ekologiska underlag. Klargör mandat att begära in resultat från andra verksamheter och att prioritera kompletterande inventeringar. Säkerställ att uppdraget ryms i verksamhetsplan och budget, med tillgång till GIS- och ekologkompetens.",
+    "questionIds": [
+      "k1",
+      "k2",
+      "k3",
+      "k4"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: central biodiversitetsfunktion med mandat samt tydlig ansvarsfördelning i linjeorganisationen. Kommunexempel: Hylte om intern kunskapsuppbyggnad och konsultstöd.",
+    "category": "Mandat och resurser"
+  },
+  {
+    "id": "a41",
+    "area": "planning",
+    "title": "Omsätt mål för biologisk mångfald i den fysiska planeringens uppdrag",
+    "description": "Ange i ansvarig nämnds verksamhetsplan och i uppdrag till planverksamheten vad som ska uppnås för naturvärden, ekologiska samband och grönblå struktur. Koppla målen till översiktsplanens ställningstaganden och tydliggör hur de ska vägas in i prioriteringen och uppföljningen av planärenden.",
+    "questionIds": [
+      "p1",
+      "p3",
+      "p4"
+    ],
+    "examples": "Litteratursyntesen, Styrning: kommunövergripande mål i nämndernas verksamhetsplaner. Kommunenkäten: Laholm och Region Gotland om grönplan samt Nynäshamn om naturvärden i översiktsplaneringen.",
+    "category": "Mål och verksamhetsstyrning"
+  },
+  {
+    "id": "a42",
+    "area": "planning",
+    "title": "Säkra planverksamhetens mandat att anlita ekologisk kompetens i rätt skede",
+    "description": "Fastställ i planprocessens arbetsordning när ekologisk sakkunskap ska kopplas in, vem som beslutar om inventeringsbehov och vem som finansierar underlaget. Ge planhandläggare ett tydligt mandat att lyfta naturkonflikter innan viktiga vägval låses, och ange hur olösta frågor förs vidare till beslut.",
+    "questionIds": [
+      "p2",
+      "p3",
+      "p5"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: central biodiversitetsfunktion med mandat och tvärsektoriell samordning. Kommunenkäten: Halmstad och Trosa om ekologstöd i ärenden; Laholm om projektsamordningsgrupp.",
+    "category": "Mandat och kompetens"
+  },
+  {
+    "id": "a43",
+    "area": "land",
+    "title": "Fastställ mål för biologisk mångfald i markanvisnings- och exploateringsverksamheten",
+    "description": "Besluta i relevanta riktlinjer och verksamhetsplaner vilka ekologiska kvaliteter kommunen vill uppnå vid markanvisning och genomförande på mark där kommunen har rådighet. Ange hur målen ska omsättas i projektens villkor och vilka resultat som ska följas upp, utan att förutsätta att samma krav kan ställas i varje projekt.",
+    "questionIds": [
+      "l1",
+      "l2",
+      "l4"
+    ],
+    "examples": "Litteratursyntesen, Styrning: mål i verksamhetsplaner och policyhierarki. Litteratursyntesen, Markanvisning och exploatering: biodiversitetskrav vid markanvisning och exploateringsavtal.",
+    "category": "Mål och riktlinjer"
+  },
+  {
+    "id": "a44",
+    "area": "land",
+    "title": "Klargör mandat, ekonomiskt ansvar och rättsligt stöd för ekologiska exploateringskrav",
+    "description": "Ange vilka funktioner som får besluta om ekologiska villkor i markanvisningar, vilka som prövar avtalsvillkor och vem som ansvarar för kostnader, uppföljning och avvikelser. Ta fram en beslutsordning där juridisk prövning görs utifrån kommunens faktiska rådighet och befogenheter. Gör mandatet tydligt innan förhandlingar med exploatörer inleds.",
+    "questionIds": [
+      "l1",
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: ansvarsfördelning i linjeorganisationen. Litteratursyntesen, Markanvisning och exploatering: biodiversitetskrav, standardiserad naturhänsyn och långsiktig avtalsuppföljning.",
+    "category": "Mandat och ansvar"
+  },
+  {
+    "id": "a45",
+    "area": "property",
+    "title": "För in mål för biologisk mångfald i kommunens fastighetsuppdrag och ägardirektiv",
+    "description": "Ange mål för ekologiska kvaliteter i byggprojekt och förvaltning av befintliga fastigheter i berörd nämnds uppdrag samt, där det är relevant, kommunala fastighetsbolags ägardirektiv. Låt målen få genomslag i bolagsplaner, underhållsplanering och prioritering av investeringar och följ upp dem i ordinarie rapportering.",
+    "questionIds": [
+      "b1",
+      "b2",
+      "b3",
+      "b4"
+    ],
+    "examples": "Litteratursyntesen, Styrning och Organisation och ansvar: samma biodiversitetskrav för kommunala bolag som för förvaltningar samt mål i verksamhetsplaner och bolagsdirektiv.",
+    "category": "Mål och ägarstyrning"
+  },
+  {
+    "id": "a46",
+    "area": "property",
+    "title": "Ge fastighetsverksamheten mandat och budget att genomföra ekologiska förbättringar",
+    "description": "Klargör vilka ekologiska åtgärder som får initieras inom planerat underhåll och när ett särskilt investeringsbeslut krävs. Ange hur merkostnader, framtida skötsel och uppföljning ska finansieras och vem som får besluta om prioriteringar mellan fastigheter. Säkerställ att beställarens krav följer med till förvaltaren.",
+    "questionIds": [
+      "b2",
+      "b3",
+      "b4"
+    ],
+    "examples": "Litteratursyntesen, Styrning: biologisk mångfald integrerad i investeringsprocessen. Litteratursyntesen, Organisation och ansvar: mål och krav i bolagsplaner och investeringsbeslut.",
+    "category": "Mandat och budget"
+  },
+  {
+    "id": "a47",
+    "area": "parks",
+    "title": "Säkra mandat och driftbudget för naturvårdande parkskötsel",
+    "description": "Ge parkverksamheten uttryckligt mandat att välja naturvårdande skötsel där det är lämpligt. Anpassa driftuppdrag, budget och eventuella entreprenadavtal så att exempelvis slåtter, bortförsel av material och vård av habitatstrukturer ryms i ordinarie förvaltning. Beskriv hur ändrad skötsel beslutas och följs upp.",
+    "questionIds": [
+      "g1",
+      "g2",
+      "g3",
+      "g5"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: tydligt uppdrag och budget i linjeorganisationen. Litteratursyntesen, Parkskötsel: naturvårdande skötsel i driftuppdrag och upphandling. Kommunenkäten: Boden, Ludvika, Region Gotland om anpassad skötsel.",
+    "category": "Mandat och driftbudget"
+  },
+  {
+    "id": "a48",
+    "area": "parks",
+    "title": "Klargör ansvar för gröna och blå anläggningar mellan park, VA och fastighet",
+    "description": "Beskriv vilken funktion som beställer, tar emot, finansierar, sköter och följer upp ekologiska funktioner i gemensamma utemiljöer och öppna dagvattenanläggningar. Fastställ överlämningspunkter och hantering av gränsfall så att ingen anläggning förlorar sin naturvårdande funktion när projektet avslutas.",
+    "questionIds": [
+      "g3",
+      "g4",
+      "g5"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: tydlig ansvarsfördelning mellan berörda verksamheter. Kommunenkäten: Laholm om projektsamordning och Hudiksvall om flerfunktionella dagvattenanläggningar (närliggande exempel).",
+    "category": "Ansvarsfördelning och drift"
+  },
+  {
+    "id": "a49",
+    "area": "forest",
+    "title": "Fastställ naturvårdsmål för hela kommunens markinnehav",
+    "description": "Tydliggör politiska mål för biologisk mångfald på kommunägd skogs-, jordbruks- och naturmark. För in målen i markförvaltningens uppdrag och relevanta skötsel- och förvaltningsplaner. Ange hur mål för skydd, restaurering, hävd och brukande ska vägas mot andra markägarintressen.",
+    "questionIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ],
+    "examples": "Litteratursyntesen, Styrning: kommunövergripande mål och styrande riktlinjer. Kommunenkäten: Värmdö och Nynäshamn om mål för områdesskydd; Ludvika, Värmdö och Trosa om naturvårdsinriktad skogsförvaltning.",
+    "category": "Mål och markägarstyrning"
+  },
+  {
+    "id": "a50",
+    "area": "forest",
+    "title": "Klargör beslutanderätt och finansieringsansvar för naturvård på kommunal mark",
+    "description": "Ange i reglemente, delegation eller förvaltningsuppdrag vem som beslutar om restaurering, avsatt mark, ändrade skötselmetoder och ekonomiska åtaganden. Säkerställ en budgetprocess som kan bära förstudier, genomförande och långsiktig skötsel, även när bidrag endast finansierar delar av insatsen.",
+    "questionIds": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: ansvarsfördelning i linjeorganisationen och reglementen. Kommunenkäten: Trosa och Hylte om politiska investeringar och kommunal arbetstid som förutsättning för naturvårdsinsatser.",
+    "category": "Mandat och finansiering"
+  },
+  {
+    "id": "a51",
+    "area": "partners",
+    "title": "Fastställ mål för intern och extern samverkan om biologisk mångfald",
+    "description": "Ange i berörda verksamhetsplaner vilka frågor kommunen behöver samordna över förvaltningsgränser och tillsammans med markägare, föreningar och andra aktörer. Beskriv önskade resultat, exempelvis gemensamma åtgärdsprojekt eller sammanhållen skötsel, och ange hur samverkansarbetet ska följas upp.",
+    "questionIds": [
+      "c1",
+      "c2",
+      "c3",
+      "c4"
+    ],
+    "examples": "Litteratursyntesen, Styrning och Organisation och ansvar: kommunövergripande mål och tvärsektoriell samordningsgrupp. Kommunenkäten: Västervik och Laholm om förvaltningsövergripande samverkan.",
+    "category": "Mål och samverkan"
+  },
+  {
+    "id": "a52",
+    "area": "partners",
+    "title": "Formalisera intern samordning mellan kommunens verksamheter och bolag",
+    "description": "Ge en utsedd funktion ansvar för ett återkommande forum där planering, exploatering, park, fastighet, markförvaltning, VA, miljö och berörda bolag samordnar insatser för biologisk mångfald. Fastställ deltagarnas mandat, vilka frågor som ska avgöras gemensamt och vem som återför beslut till respektive verksamhet.",
+    "questionIds": [
+      "c1",
+      "c3",
+      "c4"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: tvärsektoriell styr-/samordningsgrupp. Kommunenkäten: Västervik (förvaltningsövergripande grupp), Laholm (projektsamordningsgrupp), Boden och Region Gotland (strategisk och operativ samverkan).",
+    "category": "Intern samordning och mandat"
+  },
+  {
+    "id": "a53",
+    "area": "partners",
+    "title": "Ge en samordnande funktion mandat och resurser för gemensamma naturvårdsprojekt",
+    "description": "Peka ut vem som får initiera dialoger, företräda kommunen i förstudier och bereda överenskommelser med externa aktörer. Klargör vem som beslutar om kommunal arbetstid, medfinansiering, avtal och långsiktiga skötselåtaganden. Beskriv hur projekt förs vidare från samverkan till genomförande i ansvarig linjeverksamhet.",
+    "questionIds": [
+      "c1",
+      "c2",
+      "c4"
+    ],
+    "examples": "Litteratursyntesen, Organisation och ansvar: central samordningsfunktion med mandat. Kommunenkäten: Västervik (vattensamordnare och kommunagronom), Trosa och Hylte (finansiering och samarbete med markägare).",
+    "category": "Mandat och resurser"
   }
 ];
