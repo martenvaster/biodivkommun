@@ -3,7 +3,7 @@ window.BIODIV_ACTIONS = [
     "id": "a1",
     "area": "knowledge",
     "title": "Inför en gemensam förvaltning av naturdata i kommunens GIS",
-    "description": "Besluta vilka naturdata som ska ingå i en gemensam kartmiljö, exempelvis naturvärdesinventeringar, artuppgifter, hydrologi och ekologiska samband. Ge GIS-funktionen ansvar för publicering och en naturvårdsfunktion ansvar för innehåll, kvalitet och uppdateringsbehov. Dokumentera källa, datum och begränsningar för varje underlag.",
+    "description": "Besluta vilka naturdata som ska ingå i en gemensam kartmiljö, exempelvis naturvärdesinventeringar, artuppgifter, hydrologi och ekologiska samband. Ge GIS-funktionen ansvar för publicering och en naturvårdsfunktion ansvar för innehåll, kvalitet och uppdateringsbehov. Dokumentera källa, datum och begränsningar för varje underlag.\n\nSkapa en förvaltningsförteckning med ansvarig sakkunnig och GIS-kontakt för varje kunskapsunderlag. Ange hur nya inventeringar registreras, när underlag behöver granskas och hur medarbetare får tillgång till dem. Lägg in den årliga genomgången i en befintlig verksamhetsrutin.",
     "questionIds": [
       "k1",
       "k2",
@@ -15,7 +15,7 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a2",
     "area": "knowledge",
-    "title": "Inför en plan för återkommande komplettering av ekologiska analyser",
+    "title": "Ta fram en plan för återkommande uppdatering och komplettering av ekologiska analyser",
     "description": "Förteckna vilka naturtyper, arter och geografiska områden som saknar spridnings- eller habitatanalyser. Prioritera kompletteringar i ett flerårigt beställningsprogram och ange hur resultat ska levereras så att de går att återanvända i kommunens GIS. Utse vem som beställer och tar emot analyserna.",
     "questionIds": [
       "k2"
@@ -37,27 +37,13 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a4",
     "area": "knowledge",
-    "title": "Inför en beställningsstandard för grönstruktur- och ekosystemtjänstunderlag",
-    "description": "Ta fram en kort kravmall för analyser av grönstruktur, trädtäckning och ekosystemtjänster. Ange vilka frågor analysen ska besvara, geografisk avgränsning, GIS-format och hur osäkerheter ska redovisas. Använd mallen när nya utredningar beställs för att underlagen ska kunna jämföras och återanvändas.",
+    "title": "Initiera förvaltningsgemensam grönstrukturanalys",
+    "description": "Initiera ett förvaltningsgemensamt projekt för att kartlägga grönstrukturen i den byggda miljön. Vilka underlag finns att tillgå från nationella myndigheter och vilka behöver kommunen själv ta fram? Kom överens om en avgränsning och detaljeringsnivå som blir praktiskt användbar för verksamheterna.",
     "questionIds": [
       "k4"
     ],
-    "examples": "Litteraturgenomgången: Ekologisk funktion som utgångspunkt i underlag; Strategiskt prioriteringsunderlag för åtgärder. Enkäten: Hudiksvall (beställda analyser).",
-    "category": "Mallar och beställarkompetens"
-  },
-  {
-    "id": "a5",
-    "area": "knowledge",
-    "title": "Fördela ansvar för kvalitet, aktualitet och åtkomst till naturunderlagen",
-    "description": "Skapa en förvaltningsförteckning med ansvarig sakkunnig och GIS-kontakt för varje kunskapsunderlag. Ange hur nya inventeringar registreras, när underlag behöver granskas och hur medarbetare får tillgång till dem. Lägg in den årliga genomgången i en befintlig verksamhetsrutin.",
-    "questionIds": [
-      "k1",
-      "k2",
-      "k3",
-      "k4"
-    ],
-    "examples": "Litteraturgenomgången: Tillgång till naturdata i ordinarie GIS- och processmiljöer; Central biodiversitets-funktion med mandat.",
-    "category": "Ansvar och rutiner"
+    "examples": "",
+    "category": ""
   },
   {
     "id": "a6",
@@ -276,8 +262,8 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a24",
     "area": "parks",
-    "title": "Ge parkverksamheten ett gemensamt årligt biodiversitetsuppdrag",
-    "description": "Låt parkledning, driftsansvariga och ekologisk kompetens enas om vilka miljöer som ska få förändrad skötsel, vilka investeringar som behövs och vem som följer upp dem. För in arbetet i driftplanering och ordinarie verksamhetsuppföljning.",
+    "title": "Gemensam årsplanering för biologisk mångfald i utemiljöer",
+    "description": "Gör en förvaltningsövergripande årlig planering av vilka miljöer som ska få förändrad skötsel eller habitatstärkande strukturer för att gynna biologisk mångfald.",
     "questionIds": [
       "g1",
       "g2",
@@ -324,7 +310,7 @@ window.BIODIV_ACTIONS = [
     "id": "a28",
     "area": "forest",
     "title": "Skriv in naturvårdsmål och kontrollpunkter i kommunens skogsbruksuppdrag",
-    "description": "Ange i skogsbruksplan, förvaltningsuppdrag eller avtal vilka naturvärden som ska värnas, exempelvis gamla träd, död ved, kantzoner och kontinuitet. Beskriv hur utförda åtgärder och avvikelser återrapporteras till markägaren.",
+    "description": "Tydliggör kommunens inriktning och ambition för naturvård i skogsförvaltningen i skogsbruksplan, förvaltningsuppdrag eller avtal. Beskriv hur utförda åtgärder och avvikelser ska återrapporteras till markägaren.",
     "questionIds": [
       "s1"
     ],
@@ -334,7 +320,7 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a29",
     "area": "forest",
-    "title": "Inför en flerårig prioriteringslista för restaurering på kommunal mark",
+    "title": "Inför en flerårig prioriteringslista för restaurering på kommunal, ej planlagd mark",
     "description": "Samla tänkbara våtmarks-, vatten- och gräsmarksprojekt i en projektportfölj med ekologiskt syfte, rådighet, tillståndsbehov, kostnad och tänkbar finansiering. Ge markförvaltningen ansvar för att föreslå prioriteringar till ordinarie verksamhets- och investeringsplanering.",
     "questionIds": [
       "s2",
@@ -379,7 +365,7 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a33",
     "area": "forest",
-    "title": "Ge markförvaltare och ekologisk kompetens en gemensam restaureringsprocess",
+    "title": "Skapa en gemensam restaureringsprocess mellan markförvaltare och ekologisk kompetens ",
     "description": "Bestäm hur ett förslag på kommunal mark ska gå från inventering och förstudie till tillstånd, beställning, genomförande och skötsel. Ange ansvarig funktion vid varje steg och ett bestämt tillfälle för avstämning och lärande efter avslutat projekt.",
     "questionIds": [
       "s1",
@@ -452,8 +438,8 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a39",
     "area": "knowledge",
-    "title": "Fastställ mål för kommunens ekologiska kunskapsförsörjning",
-    "description": "Besluta vilka naturunderlag som kommunen ska hålla aktuella och för vilka geografiska områden och frågeställningar. För in prioriteringarna i ansvarig verksamhetsplan eller ett uppdrag om kunskapsförsörjning. Ange när kunskapsluckor ska identifieras och hur behoven ska vägas mot andra utredningsuppdrag.",
+    "title": "Bedöm vilka kunskapsunderlag kommunen behöver ha för att nå kommunövergripande och nämndspecifika mål inom biologisk mångfald",
+    "description": "Gör en lista på vilka naturunderlag som kommunen behöver ha och vilka geografiska områden och frågeställningar som ska beröras. För in prioriteringarna i verksamhetsplaneringen.",
     "questionIds": [
       "k1",
       "k2",
@@ -462,20 +448,6 @@ window.BIODIV_ACTIONS = [
     ],
     "examples": "Litteratursyntesen, Styrning: kommunövergripande strategi och mål i verksamhetsplaner. Litteratursyntesen, Kunskap och underlag: kommunövergripande natur- och konnektivitetskarta.",
     "category": "Mål och verksamhetsstyrning"
-  },
-  {
-    "id": "a40",
-    "area": "knowledge",
-    "title": "Ge ansvarig funktion mandat och resurser att förvalta naturunderlag",
-    "description": "Peka ut en ansvarig funktion för att beställa, kvalitetssäkra, uppdatera och tillgängliggöra ekologiska underlag. Klargör mandat att begära in resultat från andra verksamheter och att prioritera kompletterande inventeringar. Säkerställ att uppdraget ryms i verksamhetsplan och budget, med tillgång till GIS- och ekologkompetens.",
-    "questionIds": [
-      "k1",
-      "k2",
-      "k3",
-      "k4"
-    ],
-    "examples": "Litteratursyntesen, Organisation och ansvar: central biodiversitetsfunktion med mandat samt tydlig ansvarsfördelning i linjeorganisationen. Kommunexempel: Hylte om intern kunskapsuppbyggnad och konsultstöd.",
-    "category": "Mandat och resurser"
   },
   {
     "id": "a41",
@@ -489,46 +461,6 @@ window.BIODIV_ACTIONS = [
     ],
     "examples": "Litteratursyntesen, Styrning: kommunövergripande mål i nämndernas verksamhetsplaner. Kommunenkäten: Laholm och Region Gotland om grönplan samt Nynäshamn om naturvärden i översiktsplaneringen.",
     "category": "Mål och verksamhetsstyrning"
-  },
-  {
-    "id": "a42",
-    "area": "planning",
-    "title": "Säkra planverksamhetens mandat att anlita ekologisk kompetens i rätt skede",
-    "description": "Fastställ i planprocessens arbetsordning när ekologisk sakkunskap ska kopplas in, vem som beslutar om inventeringsbehov och vem som finansierar underlaget. Ge planhandläggare ett tydligt mandat att lyfta naturkonflikter innan viktiga vägval låses, och ange hur olösta frågor förs vidare till beslut.",
-    "questionIds": [
-      "p2",
-      "p3",
-      "p5"
-    ],
-    "examples": "Litteratursyntesen, Organisation och ansvar: central biodiversitetsfunktion med mandat och tvärsektoriell samordning. Kommunenkäten: Halmstad och Trosa om ekologstöd i ärenden; Laholm om projektsamordningsgrupp.",
-    "category": "Mandat och kompetens"
-  },
-  {
-    "id": "a43",
-    "area": "land",
-    "title": "Fastställ mål för biologisk mångfald i markanvisnings- och exploateringsverksamheten",
-    "description": "Besluta i relevanta riktlinjer och verksamhetsplaner vilka ekologiska kvaliteter kommunen vill uppnå vid markanvisning och genomförande på mark där kommunen har rådighet. Ange hur målen ska omsättas i projektens villkor och vilka resultat som ska följas upp, utan att förutsätta att samma krav kan ställas i varje projekt.",
-    "questionIds": [
-      "l1",
-      "l2",
-      "l4"
-    ],
-    "examples": "Litteratursyntesen, Styrning: mål i verksamhetsplaner och policyhierarki. Litteratursyntesen, Markanvisning och exploatering: biodiversitetskrav vid markanvisning och exploateringsavtal.",
-    "category": "Mål och riktlinjer"
-  },
-  {
-    "id": "a44",
-    "area": "land",
-    "title": "Klargör mandat, ekonomiskt ansvar och rättsligt stöd för ekologiska exploateringskrav",
-    "description": "Ange vilka funktioner som får besluta om ekologiska villkor i markanvisningar, vilka som prövar avtalsvillkor och vem som ansvarar för kostnader, uppföljning och avvikelser. Ta fram en beslutsordning där juridisk prövning görs utifrån kommunens faktiska rådighet och befogenheter. Gör mandatet tydligt innan förhandlingar med exploatörer inleds.",
-    "questionIds": [
-      "l1",
-      "l2",
-      "l3",
-      "l4"
-    ],
-    "examples": "Litteratursyntesen, Organisation och ansvar: ansvarsfördelning i linjeorganisationen. Litteratursyntesen, Markanvisning och exploatering: biodiversitetskrav, standardiserad naturhänsyn och långsiktig avtalsuppföljning.",
-    "category": "Mandat och ansvar"
   },
   {
     "id": "a45",
@@ -560,8 +492,8 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a47",
     "area": "parks",
-    "title": "Säkra mandat och driftbudget för naturvårdande parkskötsel",
-    "description": "Ge parkverksamheten uttryckligt mandat att välja naturvårdande skötsel där det är lämpligt. Anpassa driftuppdrag, budget och eventuella entreprenadavtal så att exempelvis slåtter, bortförsel av material och vård av habitatstrukturer ryms i ordinarie förvaltning. Beskriv hur ändrad skötsel beslutas och följs upp.",
+    "title": "Säkerställ ansvar och mandat för naturvårdande skötsel av parker och andra utemiljöer",
+    "description": "Gör en översyn av t.ex. verksamhetsplaner och andra förvaltningsspecifika styrande dokument för att säkerställa att den verksamhet som har ansvar för skötsel av utemiljöer har mål, ansvar och mandat för att välja naturvårdande skötsel där det är lämpligt. Anpassa också eventuella entreprenadavtal så att exempelvis slåtter, bortförsel av material och vård av habitatstrukturer ryms i ordinarie förvaltning.",
     "questionIds": [
       "g1",
       "g2",
@@ -601,8 +533,8 @@ window.BIODIV_ACTIONS = [
   {
     "id": "a50",
     "area": "forest",
-    "title": "Klargör beslutanderätt och finansieringsansvar för naturvård på kommunal mark",
-    "description": "Ange i reglemente, delegation eller förvaltningsuppdrag vem som beslutar om restaurering, avsatt mark, ändrade skötselmetoder och ekonomiska åtaganden. Säkerställ en budgetprocess som kan bära förstudier, genomförande och långsiktig skötsel, även när bidrag endast finansierar delar av insatsen.",
+    "title": "Säkerställ ansvarsfördelning och mandat för naturvårdsprojekt på kommunal mark",
+    "description": "Tydliggör i reglemente(n), förvaltningsuppdrag eller andra relevanta styrande dokument vem som ansvarar för att initiera naturvårdsprojekt på olika typer av kommunal mark. ",
     "questionIds": [
       "s1",
       "s2",
@@ -652,5 +584,23 @@ window.BIODIV_ACTIONS = [
     ],
     "examples": "Litteratursyntesen, Organisation och ansvar: central samordningsfunktion med mandat. Kommunenkäten: Västervik (vattensamordnare och kommunagronom), Trosa och Hylte (finansiering och samarbete med markägare).",
     "category": "Mandat och resurser"
+  },
+  {
+    "id": "newaction_1795780699087_0lt8",
+    "area": "knowledge",
+    "title": "Ta fram kompetensutvecklingsplan",
+    "description": "Beskriv vad respektive verksamhet behöver ha för kunskaper för att kunna beakta biologisk mångfald i sina respektive uppdrag. Gör en plan för hur kunskapsnivån ska byggas upp och bevaras genom introduktion av nyanställda, föreläsningar, handböcker, webbutbildningar m.m.",
+    "questionIds": [],
+    "examples": "",
+    "category": "Egen åtgärd"
+  },
+  {
+    "id": "newaction_1795788128383_aih5",
+    "area": "forest",
+    "title": "Naturvårdskompetens i skogsförvaltning",
+    "description": "Efterfråga naturvårdskompetens och/eller kompetens inom kontinuitetsskogsbruk vid rekytering eller upphandling av skogsförvaltare.",
+    "questionIds": [],
+    "examples": "",
+    "category": "Egen åtgärd"
   }
 ];
