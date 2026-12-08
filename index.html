@@ -13,6 +13,7 @@
 .shell.full-width-results{grid-template-columns:minmax(0,1fr)}.shell.full-width-results .side{display:none}
 .compare-results-cta{display:flex;justify-content:center;margin:26px 0 34px}.compare-results-button{font-size:17px!important;padding:17px 34px!important;border-radius:11px!important;min-width:240px;box-shadow:0 5px 15px rgba(23,74,49,.12)}
 .scale-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:17px 0 7px}.scale-bar:has(.scale-choice:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.scale-choice{cursor:pointer;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;border:1px solid #d5e0d7;border-radius:10px;padding:10px 4px;background:#fafcf9;text-align:center}.scale-choice:has(input:checked){background:#e2f1e7;border-color:#377958;box-shadow:0 0 0 1px #377958}.scale-choice input{accent-color:#28734e}.scale-value{font-size:15px;font-weight:750}.scale-label{font-size:12px;line-height:1.3;min-height:30px}.unknown-choice{display:flex;align-items:center;gap:9px;font-size:13px;margin:5px 0 0;cursor:pointer}.unknown-choice input,.action-select input{accent-color:#27724d}.actions-menu{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.actions-menu .btn{font-size:13px}.actions-menu .active-area{background:#e1f0e5;border-color:#37805c;color:#163f2e}.action-select{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;cursor:pointer;font-size:13px;font-weight:650}.action-select input{margin-top:3px;transform:scale(1.25)}.action-export-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}.benchmark-empty{background:#f4f7f3;border:1px solid #dce5dc;border-radius:10px;padding:15px 17px;font-size:13px;color:#51665a}@media(max-width:600px){.scale-bar{gap:3px}.scale-choice{padding:9px 2px}.scale-label{font-size:10px}.panel{padding:17px}}
+.actions-menu button{border:1px solid #c9d8cd;background:#fff;color:#2e5841;padding:9px 13px;border-radius:20px;cursor:pointer}.actions-menu button.active-area{background:#dcefe1;border-color:#499269;font-weight:700}.action-card .q-head>div:last-child{flex:1;min-width:0}.action-description{line-height:1.55}.action-export-tools .btn:disabled{opacity:.55;cursor:not-allowed}
 </style>
 <style>
 .action-group{border:1px solid var(--border,#dce4df);border-radius:14px;margin:0 0 18px;overflow:hidden}
@@ -48,6 +49,7 @@ state.areas.forEach(a=>a.questions.forEach(q=>{q.options=Array.from({length:q.ma
 state.version=3;
 if(!state.tab)state.tab='survey';
 if(!state.selectedArea)state.selectedArea=state.areas[0].id;
+state.actionArea='structural';
 function save(){try{writePersistedState(state);}catch(e){notify('Lagring misslyckades. Exportera en JSON-fil som säkerhetskopia.');}}
 function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display='none',3500);}
 function el(t,cls,text){const e=document.createElement(t);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -62,11 +64,11 @@ function metrics(){const root=document.getElementById('metrics');if(!root)return
 function render(){metrics();
 const actionsView=state.tab==='actions';
 document.getElementById('hero-kicker').textContent=actionsView?'Åtgärdsförslag':state.tab==='results'?'Resultat':'Kartläggning';
-document.getElementById('hero-title').textContent=actionsView?'Förslag på hur din kommun kan utveckla arbetet med biologisk mångfald':'Vad gör kommunen idag för att främja biologisk mångfald?';
+document.getElementById('hero-title').textContent=actionsView?'Välj åtgärder för biologisk mångfald':'Vad gör kommunen idag för att främja biologisk mångfald?';
 document.getElementById('hero-desc').textContent=actionsView?'Ta del av förslag på åtgärder som har hämtats från vägledningar, forskning och exempel från andra kommuner':'Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.';
 document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===state.tab));const sb=document.getElementById('sidebar'),main=document.getElementById('main');const shell=main.closest('.shell');if(shell)shell.classList.toggle('full-width-results',state.tab==='results'||state.tab==='compare'||state.tab==='actions');sb.replaceChildren();main.replaceChildren();if(state.tab==='survey'){renderSidebar(sb);renderSurvey(main);}else if(state.tab==='results'){renderResults(main);}else if(state.tab==='actions'){renderActions(main);}else if(state.tab==='compare'){chooseMunicipality();}else renderManage(main);}
-function renderSidebar(sb){sb.append(el('h2','','Verksamhetsområden'));const list=el('div','side-list');state.areas.forEach((a,i)=>{const s=stats(a),b=el('button','area-btn'+(state.selectedArea===a.id?' active':''));b.type='button';b.append(el('span','area-num',String(i+1)),el('span','',a.name),el('em','',s.answered+'/'+s.total));b.onclick=()=>{state.selectedArea=a.id;state.editId=null;save();render();window.scrollTo({top:0,behavior:'smooth'});};list.append(b);});sb.append(list);sb.append(el('div','divider'));sb.append(btn('Se åtgärdsförslag',()=>showActions(state.selectedArea),'primary'));sb.append(el('p','small muted','Åtgärdsförslag utifrån detta område.'));sb.append(el('div','small muted','Poäng: 0–4 (Ja/Nej normeras till samma skala). ”Vet ej / Ej relevant” räknas inte i genomsnittet.'));}
-function renderSurvey(main){let a=area(),n=state.areas.indexOf(a),p=el('section','panel');const head=el('div','panel-head'),h=el('div');h.append(el('div','eyebrow','Område '+(n+1)+' av '+state.areas.length),el('h2','',a.name),el('p','muted small',a.intro));head.append(h,el('span','tag',stats(a).answered+' av '+a.questions.length+' besvarade'));p.append(head);main.append(p);const quick=el('div','tools');quick.style.margin='0 0 16px';quick.append(btn('Slumpa fram testresultat',generateTestAnswers));main.append(quick);const list=el('div','questions');a.questions.forEach((q,i)=>list.append(renderQuestion(q,i,a)));main.append(list);const end=el('section','panel');end.style.marginTop='20px';const actions=el('div','tools');actions.append(btn('Se åtgärdsförslag',()=>showActions(a.id)));if(n<state.areas.length-1)actions.append(btn('Nästa område →',()=>{state.selectedArea=state.areas[n+1].id;save();render();window.scrollTo({top:0,behavior:'smooth'});}));else actions.append(btn('Visa resultat →',()=>{state.tab='results';render();window.scrollTo({top:0,behavior:'smooth'});}));end.append(actions);main.append(end);}
+function renderSidebar(sb){sb.append(el('h2','','Verksamhetsområden'));const list=el('div','side-list');state.areas.forEach((a,i)=>{const s=stats(a),b=el('button','area-btn'+(state.selectedArea===a.id?' active':''));b.type='button';b.append(el('span','area-num',String(i+1)),el('span','',a.name),el('em','',s.answered+'/'+s.total));b.onclick=()=>{state.selectedArea=a.id;state.editId=null;save();render();window.scrollTo({top:0,behavior:'smooth'});};list.append(b);});sb.append(list);sb.append(el('div','divider'));sb.append(btn('Övergripande åtgärder',()=>showActions('structural')));sb.append(btn('Tematiska åtgärder',()=>showActions(state.selectedArea),'primary'));sb.append(el('p','small muted','Åtgärdsförslag utifrån detta område.'));sb.append(el('div','small muted','Poäng: 0–4 (Ja/Nej normeras till samma skala). ”Vet ej / Ej relevant” räknas inte i genomsnittet.'));}
+function renderSurvey(main){let a=area(),n=state.areas.indexOf(a),p=el('section','panel');const head=el('div','panel-head'),h=el('div');h.append(el('div','eyebrow','Område '+(n+1)+' av '+state.areas.length),el('h2','',a.name),el('p','muted small',a.intro));head.append(h,el('span','tag',stats(a).answered+' av '+a.questions.length+' besvarade'));p.append(head);main.append(p);const quick=el('div','tools');quick.style.margin='0 0 16px';quick.append(btn('Slumpa fram testresultat',generateTestAnswers));main.append(quick);const list=el('div','questions');a.questions.forEach((q,i)=>list.append(renderQuestion(q,i,a)));main.append(list);const end=el('section','panel');end.style.marginTop='20px';const actions=el('div','tools');actions.append(btn('Se tematiska åtgärder',()=>showActions(a.id)));if(n<state.areas.length-1)actions.append(btn('Nästa område →',()=>{state.selectedArea=state.areas[n+1].id;save();render();window.scrollTo({top:0,behavior:'smooth'});}));else actions.append(btn('Visa resultat →',()=>{state.tab='results';render();window.scrollTo({top:0,behavior:'smooth'});}));end.append(actions);main.append(end);}
 function renderQuestion(q,index,a){
  const card=el('article','q'),hd=el('div','q-head'),body=el('div');
  hd.append(el('span','q-index',(state.areas.indexOf(a)+1)+'.'+(index+1)));
@@ -186,67 +188,51 @@ function renderResults(main){
  bar.append(btn('Exportera resultat (CSV)',exportCSV,'primary'),btn('Skriv ut resultat',()=>window.print()));
  tools.append(bar);main.append(tools);
 }
-function showActions(areaId){state.selectedArea=areaId;state.tab='actions';state.editId=null;save();render();window.scrollTo({top:0,behavior:'smooth'});}
-function getActions(aid){return baseActions.filter(x=>x.area===aid);}
-function actionScore(act){const vals=(act.questionIds||[]).map(qid=>state.answers[qid]).filter(Number.isInteger);return vals.length?vals.reduce((x,y)=>x+y,0)/vals.length:null;}
-const ACTION_GROUPS={
-knowledge:[
-['Behov, planering och ekologiska analyser',['a39','a4','a2']],
-['Förvaltning av naturdata i GIS',['a1','a5','a40']],
-['Prioritering av restaureringsobjekt',['a3']],
-['Kompetensutveckling',['newaction_1795780699087_0lt8']]],
-planning:[
-['Uppdrag och ekologisk kompetens i planeringen',['a41','a42']],
-['Naturhänsyn i planprocess och beslut',['a6','a8','a10']],
-['Grönstruktur och samordnad projektering',['a7','a9']]],
-land:[
-['Markanvisningar, riktlinjer och ekologiska krav',['a11','a12','a43','a44']],
-['Ansvar och naturhänsyn i genomförandet',['a13','a15']],
-['Avtal och uppföljning av naturåtgärder',['a14']]],
-property:[
-['Ägarstyrning, fastighetsuppdrag och resurser',['a20','a45','a46']],
-['Ekologiska krav i kommunala byggprojekt',['a16','a17']],
-['Befintliga fastigheter, drift och uppföljning',['a18','a19']]],
-parks:[
-['Uppdrag och mandat för naturvårdande parkskötsel',['a47']],
-['Gemensam årsplanering och samordning',['a24','a48']],
-['Naturvårdande skötsel och habitatstrukturer',['a21','a22','a25']],
-['Plantering och grönblå anläggningar',['a23','a27']],
-['Kommunikation om skötselåtgärder',['a26']]],
-forest:[
-['Mål, mandat och ansvar för kommunens naturmark',['a49','a50']],
-['Skogsbruksuppdrag och kompetens i skogsförvaltningen',['a28','newaction_1795788128383_aih5']],
-['Restaureringsprojekt och naturvårdande hävd',['a29','a30','a33']],
-['Markförvärv och områdesskydd',['a31','a32']]],
-partners:[
-['Mål och intern samordning',['a51','a52']],
-['Markägarkontakter och lokal samverkan',['a34','a37']],
-['Samverkansprojekt, mandat och finansiering',['a35','a36','a53']],
-['Samverkan över kommungränser',['a38']]]
-};
+function showActions(areaId){
+ state.actionArea=areaId||'structural';
+ if(state.actionArea!=='structural'&&!state.areas.some(a=>a.id===state.actionArea))state.actionArea='structural';
+ if(state.actionArea!=='structural')state.selectedArea=state.actionArea;
+ state.tab='actions';state.editId=null;save();render();window.scrollTo({top:0,behavior:'smooth'});
+}
+function getActions(aid){
+ return baseActions.filter(x=>aid==='structural'?x.scope==='structural':x.scope==='thematic'&&x.area===aid);
+}
 function renderActions(main){
-const a=area();const panel=el('section','panel');panel.append(el('div','eyebrow','Verksamhetsområde'),el('h2','',a.name));
-const bar=el('div','tools');bar.append(btn('← Till kartläggningen',()=>{state.tab='survey';save();render();}));panel.append(bar);main.append(panel);
-let actions=getActions(a.id).sort((x,y)=>{const sx=actionScore(x),sy=actionScore(y);return (sx===null?10:sx)-(sy===null?10:sy);});
-if(!actions.length)main.append(el('div','empty','Inga åtgärder kopplade till detta område ännu.'));
-const configured=ACTION_GROUPS[a.id]||[];
-const assigned=new Set(configured.flatMap(group=>group[1]));
-const groups=configured.map(([name,ids])=>({name,items:actions.filter(action=>ids.includes(action.id))})).filter(group=>group.items.length);
-const other=actions.filter(action=>!assigned.has(action.id));
-if(other.length)groups.push({name:'Övriga åtgärder',items:other});
-let actionNumber=0;
-groups.forEach(group=>{
-const details=el('details','action-group');
-const summary=el('summary','action-group-heading');summary.append(el('strong','',group.name),el('span','tag',group.items.length+' åtgärder'));details.append(summary);
-group.items.forEach(act=>{
-const i=actionNumber++;
-const card=el('article','q');const score=actionScore(act);const top=el('div','q-head'),body=el('div');top.append(el('span','q-index',String(i+1)));body.append(el('h3','',act.title),el('p','',act.description));top.append(body);card.append(top);
-const note=el('div','tools');note.style.margin='10px 0 0 50px';note.append(el('span','tag',act.category||'Åtgärd'));note.append(el('span','small muted',score===null?'Inte prioriterad: saknar poängsatta frågor':score<=1?'Prioriteras vid låg aktivitetsnivå':score<2.5?'Relevant för fortsatt utveckling':'Aktivitetsnivån är relativt hög'));card.append(note);
-if(act.examples){const ex=el('p','small muted','Stöd i granskat underlag: '+act.examples);ex.style.margin='12px 0 0 50px';card.append(ex);}
-
-card.classList.add('action-card');details.append(card);
-});main.append(details);
-});const end=el('section','panel');end.style.marginTop='18px';end.append(el('p','small muted','Åtgärdsförslagen förvaltas och versionshanteras i GitHub. Ändringar i den gemensamma banken görs där; dina poängsatta svar sparas endast i denna webbläsare.'));main.append(end);
+ const key=state.actionArea||'structural';
+ const a=state.areas.find(x=>x.id===key);
+ const panel=el('section','panel');
+ panel.append(el('div','eyebrow','Åtgärdsförslag'),el('h2','',key==='structural'?'Övergripande åtgärder':a?a.name:'Tematiska åtgärder'));
+ panel.append(el('p','muted small','Kryssa i de förslag du vill arbeta vidare med. Ditt urval sparas lokalt och kan exporteras till en redigerbar Word-tabell.'));
+ panel.append(areaListButtons());
+ panel.append(actionExportToolbar());
+ main.append(panel);
+ const actions=getActions(key);
+ if(!actions.length){
+  const empty=el('section','panel');
+  empty.append(el('h3','','Inga tematiska åtgärder i detta område'),el('p','muted','Den tematiska åtgärdslistan innehåller inga egna åtgärder för samverkan. Relevanta samverkansåtgärder finns under Övergripande åtgärder.'));
+  empty.append(btn('Visa övergripande åtgärder',()=>showActions('structural'),'primary'));
+  main.append(empty);
+ }
+ actions.forEach((act,i)=>{
+  const card=el('article','q action-card'),top=el('div','q-head'),content=el('div');
+  const select=el('label','action-select'),box=el('input');box.type='checkbox';box.checked=pickedActions.has(act.id);
+  box.setAttribute('aria-label','Välj åtgärd: '+act.title);
+  box.onchange=()=>{
+   if(box.checked)pickedActions.add(act.id);else pickedActions.delete(act.id);
+   persistActionSelection();render();
+  };
+  select.append(box,el('span','',box.checked?'Vald för export':'Välj för export'));
+  content.append(select,el('h3','',act.title));
+  if(act.description){
+   const desc=el('p','action-description',act.description);desc.style.whiteSpace='pre-line';content.append(desc);
+  }
+  top.append(el('span','q-index',String(i+1)),content);
+  card.append(top);main.append(card);
+ });
+ const footer=el('section','panel');
+ footer.append(el('h3','','Sammanställ ditt urval'),actionExportToolbar());
+ footer.append(el('p','small muted','Alla valda åtgärder exporteras, även sådana som du har markerat inom andra verksamhetsområden.'));
+ main.append(footer);
 }
 function showHiddenActions(areaId){
  const hidden=baseActions.filter(x=>x.area===areaId&&(state.hiddenActionIds||[]).includes(x.id));
@@ -357,7 +343,7 @@ function renderManage(main){
 function download(filename,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2500);}
 function exportJSON(){download('biologisk-mangfald-kartlaggning.json',JSON.stringify({...state,editId:null,tab:'survey',publishedActions:baseActions,publishedFrom:'GitHub'},null,2),'application/json;charset=utf-8');notify('JSON-säkerhetskopia skapad.');}
 function csvCell(v){return '"'+String(v??'').replaceAll('"','""')+'"';}
-function exportCSV(){let rows=[['Kommun','Område','Fråga-ID','Aktivitet','Svar','Poäng','Maxpoäng']];state.areas.forEach(a=>a.questions.forEach(q=>{let val=state.answers[q.id],answer=Number.isInteger(val)?q.options[val]:val==='unknown'||val==='na'?'Vet ej / Ej tillämpligt':'Ej besvarad';rows.push([state.municipality||'',a.name,q.id,q.title,answer,Number.isInteger(val)?val:'',3]);}));download('biologisk-mangfald-resultat.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');notify('CSV exporterad.');}
+function exportCSV(){let rows=[['Kommun','Område','Fråga-ID','Aktivitet','Svar','Poäng','Maxpoäng']];state.areas.forEach(a=>a.questions.forEach(q=>{let val=state.answers[q.id],answer=hasScore(q)?String(val):val==='unknown'||val==='na'?'Vet ej / Ej relevant':'Ej besvarad';rows.push([state.municipality||'',a.name,q.id,q.title,answer,hasScore(q)?val:'',q.maxScore]);}));download('biologisk-mangfald-resultat.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');notify('CSV exporterad.');}
 document.getElementById('import-file').addEventListener('change',async e=>{
  const f=e.target.files?.[0];if(!f)return;
  try{
