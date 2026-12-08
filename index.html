@@ -16,6 +16,22 @@
 .actions-menu button{border:1px solid #c9d8cd;background:#fff;color:#2e5841;padding:9px 13px;border-radius:20px;cursor:pointer}.actions-menu button.active-area{background:#dcefe1;border-color:#499269;font-weight:700}.action-card .q-head>div:last-child{flex:1;min-width:0}.action-description{line-height:1.55}.action-export-tools .btn:disabled{opacity:.55;cursor:not-allowed}
 .scale-choice .scale-label{font-weight:750}.scale-choice .scale-label:empty{display:none}
 .github-edit-form{margin:18px 0;padding:19px;border:1px solid #d5e0d7;border-radius:12px;background:#f8fbf7}.github-edit-form label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}.github-edit-form input,.github-edit-form textarea{display:block;width:100%;padding:10px 12px;border:1px solid #b6c8bd;border-radius:8px;background:#fff}.github-edit-form textarea{min-height:110px;resize:vertical}.github-edit-form .tiny{font-size:12px;color:#51665a}.github-edit-form .tools{margin-top:13px}.github-edit-form .edit-status{font-size:13px;margin-top:12px}.github-edit-form .edit-status.error{color:#ad2929}.github-edit-form .edit-status.ok{color:#1d6b3f}
+/* Resultatlista v5.2: tydligare namn, plats för poäng och åtgärdsknappar. */
+.result-row{grid-template-columns:minmax(230px,1.8fr) minmax(95px,1.35fr) minmax(100px,auto) max-content;gap:14px;padding:15px 0}
+.result-area-name{font-size:16px;line-height:1.4}
+.result-row .score{font-size:16px;white-space:nowrap;min-width:100px;text-align:right}
+.result-action{font-size:13px;white-space:nowrap}
+.overarching-action-shortcut{margin:18px 0 12px}
+.overarching-action-shortcut .btn{font-size:14px;padding:12px 17px}
+@media(max-width:850px){
+ .result-row{grid-template-columns:minmax(150px,1.65fr) minmax(75px,1fr) minmax(95px,auto);gap:10px}
+ .result-row .result-action{grid-column:1/-1;justify-self:end}
+}
+@media(max-width:540px){
+ .result-row{grid-template-columns:minmax(0,1.5fr) minmax(55px,.85fr) minmax(95px,auto);gap:7px}
+ .result-area-name{font-size:14px}
+ .result-row .score{font-size:14px;min-width:95px}
+}
 </style>
 <style>
 .action-group{border:1px solid var(--border,#dce4df);border-radius:14px;margin:0 0 18px;overflow:hidden}
@@ -28,7 +44,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.1 (2026-12-08) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.2 (2026-12-08) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261208-1"></script>
 <script src="survey-questions-2026.js?v=20261208-1"></script>
 <script src="word-export.js?v=20261208-1"></script>
@@ -252,11 +268,14 @@ function renderResults(main){
  const score=el('div','metric');score.append(el('b','',formatAverage(overall.avg)),el('span','','Genomsnitt för alla besvarade poängfrågor'));
  const answered=el('div','metric');answered.append(el('b','',overall.answered+' / '+overall.total),el('span','','Besvarade frågor'));
  summary.append(score,answered);results.append(summary);
+ const shortcut=el('div','overarching-action-shortcut');
+ shortcut.append(btn('Visa övergripande åtgärdsförslag →',()=>showActions('structural'),'primary'));
+ results.append(shortcut);
  const chart=el('div','result-rows');
  [...state.areas].sort((a,b)=>(stats(a).avg??Infinity)-(stats(b).avg??Infinity)).forEach((a,i)=>{
   const st=stats(a),r=el('div','result-row'),name=el('span','result-area-name',(i+1)+'. '+a.name),bg=el('div','barbg'),bar=el('div','bar');
   bar.style.width=st.avg===null?'0%':(100*st.avg/4)+'%';bg.append(bar);
-  const act=btn('Visa åtgärder →',()=>showActions(a.id),'primary result-action');
+  const act=btn('Visa åtgärdsförslag →',()=>showActions(a.id),'primary result-action');
   r.append(name,bg,el('span','score',formatAverage(st.avg)),act);chart.append(r);
  });
  results.append(chart);main.append(results);
