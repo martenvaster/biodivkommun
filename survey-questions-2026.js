@@ -203,8 +203,8 @@ window.BIODIV_QUESTION_CATALOG = [
       },
       {
         "id": "s4",
-        "title": "Kommunen skyddar värdefulla naturområden",
-        "detail": "Exempelvis genom kommunala naturreservat, biotopskydd eller andra varaktiga skydd.",
+        "title": "Kommunen skyddar värdefulla naturområden genom formellt områdesskydd eller avtal",
+        "detail": "Exempelvis genom kommunala naturreservat, biotopskydd, naturvårdsavtal eller andra varaktiga skydd.",
         "scale": "Systematiskt – inte alls",
         "maxScore": 4
       },
