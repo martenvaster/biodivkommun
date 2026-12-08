@@ -72,7 +72,7 @@ window.BIODIV_QUESTION_CATALOG = [
   },
   {
     "id": "land",
-    "name": "Markanvisning och exploatering",
+    "name": "Markanvisning, exploatering och byggande",
     "intro": "Vad gör kommunen i sin markägar- och genomföranderoll?",
     "questions": [
       {
@@ -107,7 +107,7 @@ window.BIODIV_QUESTION_CATALOG = [
   },
   {
     "id": "property",
-    "name": "Byggande och fastighetsförvaltning",
+    "name": "Fastighetsförvaltning",
     "intro": "Vad gör kommunen som byggherre och ägare eller förvaltare av fastigheter?",
     "questions": [
       {
