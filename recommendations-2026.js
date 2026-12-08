@@ -1,0 +1,347 @@
+/* Tematiska och strukturella åtgärder, ordagrant baserade på användarens Word-tabeller (2026-12-08). */
+window.BIODIV_ACTIONS = [
+  {
+    "id": "st-all-01",
+    "scope": "structural",
+    "area": "all",
+    "title": "Kommunövergripande strategi med ansvar per verksamhet",
+    "description": "Använd strategin för att ge nämnder och bolag mandat att arbeta med biologisk mångfald och beskriv vad respektive aktör ska göra inom sitt ansvarsområde. Revidera vid behov nämndernas reglementen så att det ingår i deras ansvar att arbeta med biologisk mångfald.",
+    "sourceNumber": "1"
+  },
+  {
+    "id": "st-all-02",
+    "scope": "structural",
+    "area": "all",
+    "title": "Kartlägg styrningsprocessen",
+    "description": "Säkerställ att mål som rör biologisk mångfald som formuleras av Kommunfullmäktige följer med och konkretiseras i nämndernas egna målsättningar och vidare uppdrag till sina förvaltningar.",
+    "sourceNumber": "2"
+  },
+  {
+    "id": "st-all-03",
+    "scope": "structural",
+    "area": "all",
+    "title": "Tydliggör ansvarsfördelning",
+    "description": "Bestäm vilka personer/funktioner som har helhetsansvar för olika frågor, t.ex:\nBiologisk kompetens till plan- och byggprocess\nBiologisk kompetens till drift av allmän platsmark\nKartläggning och bekämpning av invasiva arter\nRestaureringsåtgärder\nSkydd av natur",
+    "sourceNumber": "3"
+  },
+  {
+    "id": "st-all-04",
+    "scope": "structural",
+    "area": "all",
+    "title": "Central samordningsfunktion",
+    "description": "Ge en funktion ett varaktigt uppdrag för övergripande samordning, metodstöd, utbildning och uppföljning.",
+    "sourceNumber": "4"
+  },
+  {
+    "id": "st-all-05",
+    "scope": "structural",
+    "area": "all",
+    "title": "Tvärsektoriell styr- eller samordningsgrupp",
+    "description": "Etablera en grupp för förvaltningsövergripande förankring, beslut och planering i frågor som rör naturvård och biologisk mångfald.",
+    "sourceNumber": "5"
+  },
+  {
+    "id": "st-all-06",
+    "scope": "structural",
+    "area": "all",
+    "title": "Biologisk mångfald i besluts- och investeringsprocesser",
+    "description": "Gör påverkan på biologisk mångfald till en återkommande del av beslutsunderlag och investeringsprioriteringar.",
+    "sourceNumber": "7"
+  },
+  {
+    "id": "st-all-07",
+    "scope": "structural",
+    "area": "all",
+    "title": "Gemensam tillämpning av skadelindringshierarkin",
+    "description": "Fastställ en beslutsgång för att undvika, minimera och restaurera skador samt hantera kompensation som sista steg.",
+    "sourceNumber": "8"
+  },
+  {
+    "id": "st-all-08",
+    "scope": "structural",
+    "area": "all",
+    "title": "Strategiskt prioriteringsunderlag för åtgärder och hänsyn, t.ex. grönstrukturplan",
+    "description": "Använd gemensamma geografiska prioriteringar för att styra investeringar, restaurering och förändrad skötsel.",
+    "sourceNumber": "9"
+  },
+  {
+    "id": "st-all-09",
+    "scope": "structural",
+    "area": "all",
+    "title": "Naturdata i ordinarie verksamhetssystem",
+    "description": "Gör naturunderlag tillgängliga och användbara i planering, projektering, ärendehantering och drift.",
+    "sourceNumber": "10"
+  },
+  {
+    "id": "st-all-10",
+    "scope": "structural",
+    "area": "all",
+    "title": "Naturvård som del av ordinarie driftsystem",
+    "description": "Integrera ekologiska mål i skötselklasser, driftregister, driftsupphandlingar och interna uppdrag.",
+    "sourceNumber": "13"
+  },
+  {
+    "id": "st-all-11",
+    "scope": "structural",
+    "area": "all",
+    "title": "Gemensamt system för uppföljning och lärande",
+    "description": "Följ indikatorer och långsiktiga resultat, återrapportera regelbundet och använd resultaten för att revidera arbetssätt och skötsel.",
+    "sourceNumber": "14"
+  },
+  {
+    "id": "st-all-12",
+    "scope": "structural",
+    "area": "all",
+    "title": "Systematisk kompetensförsörjning",
+    "description": "Gör en plan för rollanpassad, återkommande utbildning.",
+    "sourceNumber": "15"
+  },
+  {
+    "id": "st-all-13",
+    "scope": "structural",
+    "area": "all",
+    "title": "Kartlägg och komplettera metodstöd",
+    "description": "Inventera vilka handböcker/manualer/rutiner som används inom olika verksamhetsprocesser och säkerställ att det finns tillräckligt stöd för att ta god hänsyn till natur och biologisk mångfald.",
+    "sourceNumber": "16"
+  },
+  {
+    "id": "st-all-14",
+    "scope": "structural",
+    "area": "all",
+    "title": "Varaktiga former för samverkan med föreningar och företag",
+    "description": "Etablera ett arbetssätt för kommunikation och samarbete med ideella föreningar och näringsliv",
+    "sourceNumber": "16"
+  },
+  {
+    "id": "th-knowledge-01",
+    "scope": "thematic",
+    "area": "knowledge",
+    "title": "Analysera ansvarsarter och ansvarsnaturtyper",
+    "description": "Identifiera arter och naturtyper som är karaktäristiska för kommunens geografiska område. Använd dem för att kartlägga habitatnätverk.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-knowledge-02",
+    "scope": "thematic",
+    "area": "knowledge",
+    "title": "Analysera påverkanstryck",
+    "description": "Analysera vilka områden i kommunen som har störst påverkanstryck (t.ex. från exploatering eller andra habitatstörande verksamheter). Prioritera dessa områden för ekologiska analyser.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-knowledge-03",
+    "scope": "thematic",
+    "area": "knowledge",
+    "title": "Komplettera underlag",
+    "description": "Kartlägg vilka ekologiska analyser och annat kunskapsunderlag som saknas bland kommunens planeringsunderlag för att uppfylla lagkrav och målsättningar. Gör en plan för kompletteringar.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-knowledge-04",
+    "scope": "thematic",
+    "area": "knowledge",
+    "title": "Tydliggör beställaransvar",
+    "description": "Besluta vem som är ansvarig för att beställa översiktliga naturvärdesinventeringar och ekologiska analyser.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-knowledge-05",
+    "scope": "thematic",
+    "area": "knowledge",
+    "title": "Tydliggör förvaltningsansvar",
+    "description": "Besluta vem som är ansvarig för att publicera och ajourhålla kartmaterial och rapporter så att de är tillgängliga för de processer där de kan vara relevanta.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-planning-01",
+    "scope": "thematic",
+    "area": "planning",
+    "title": "Lyft ekologiska nätverk i planprocessen",
+    "description": "Tydligör i rutiner och genom utbildning att inte bara höga naturvärden utan också ekologiska nätverk är viktiga att ta hänsyn till i planeringen.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-planning-02",
+    "scope": "thematic",
+    "area": "planning",
+    "title": "Kommunicera om biologisk mångfald i planprocessen",
+    "description": "Ta fram en checklista eller motsvarande för att upptäcka och diskutera med exploatör hur plananpassningar till naturvärden kan göras och hur naturvärden kan stärkas i genomförandet av detaljplanen.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-planning-03",
+    "scope": "thematic",
+    "area": "planning",
+    "title": "Låt grönytors funktion vara styrande för detaljplanens bestämmelser",
+    "description": "Skapa ett arbetssätt som låter beröra aktörer enas om vilka funktioner som grönytor och naturbaserade lösningar (t.ex. dagvattendammar) ska leverera, så att rätt planbestämmelse och huvudmannaskap kan anges i planen.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-land-01",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Krav på biologisk mångfald som kriterium vid markanvisning",
+    "description": "Besluta att biologisk mångfald alltid ska vara ett kriterium som vägs in vid utvärdering av bidrag i en markanvisningstävling.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-land-02",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Använd exploateringsbidrag som styrmedel",
+    "description": "Skapa ett system där exploatörens bidrag till utbyggnaden av allmän plats kan minskas om exploatören åtar sig att inom projektet vidta åtgärder för att främja biologisk mångfald.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-land-03",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Ge vägledning kring hänsyn och förbättringsåtgärder.",
+    "description": "Inför en rutin för att tillsammans med exploatör och huvudentreprenör gå igenom området som ska exploateras innan projektet startar med fokus på att säkerställa god naturhänsyn i bygg- och anläggningsprocessen. Diskutera även möjliga förbättringsåtgärder.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-land-04",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Beställarstöd för biologisk mångfald i bygg- och anläggningsprojektering",
+    "description": "Ta fram stödmaterial som hjälper projekteringen att främja biologisk mångfald, t.ex:\nHur kan olika typer av massor användas för att t.ex. skapa sandblottor eller torrängar.\nHur kan exempelvis död ved, högstubbar eller andra habitatstrukturer bevaras eller skapas?\nFörteckning över växtarter och växtkombinationer som passar till olika typer av platser och bidrar till biologisk mångfald.\nHur kan risker kopplade till invasiva arter minimeras?",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-land-05",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Rutin för gröna tak",
+    "description": "Inför en rutin om att alltid ta ett dokumenterat beslut om huruvida en ny byggnation i kommunens regi ska förses med grönt tak.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-land-06",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Besluta om en grönytefaktor eller motsvarande",
+    "description": "Grönytefaktor kan användas när kommunen själv är byggherre och kan också avtalas med privata byggherrar. Grönytefaktorn anger en miniminivå för andelen grönyta i byggprojektet.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-property-01",
+    "scope": "thematic",
+    "area": "property",
+    "title": "Inventera träd på kommunal kvartersmark och förbättra vid behov trädens växtförutsättningar",
+    "description": "Säkerställ att träd på gårdar har bra trädgropar, jordvolymer och markkontakt så att träden får långsiktigt fungerande växtmiljöer.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-property-02",
+    "scope": "thematic",
+    "area": "property",
+    "title": "Skapa livsmiljöer på gårdar, tak och fasader",
+    "description": "Tillför vegetationssystem till miljöer med stor andel hårdgjord yta. En ängsmiljö kan t.ex. byggas upp direkt på asfalt med ett relativt tunt substratlager av rätt blandning.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-property-03",
+    "scope": "thematic",
+    "area": "property",
+    "title": "Minska risken för fågelkollisioner",
+    "description": "Fågelsäkra glaspartier där det finns risk att fåglar inte uppfattar glaset (t.ex. när landskapet speglar sig i glaset eller ett glas mellan två utemiljöer)",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-property-04",
+    "scope": "thematic",
+    "area": "property",
+    "title": "Anpassa belysningen till biologisk mångfald",
+    "description": "Inventera belysning och kontrollera om det finns miljöer där belysningen kan störa djurlivet. Byt i så fall till andra typer av ljuskällor, timer eller rörelsesensor.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-parks-01",
+    "scope": "thematic",
+    "area": "parks",
+    "title": "Inventera driftytor",
+    "description": "Inventera förhållanden på kommunens driftytor för att bestämma vilka som kan ha förutsättningar för att utveckla naturvärden.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-parks-02",
+    "scope": "thematic",
+    "area": "parks",
+    "title": "Ställ om lämpliga gräsytor till ängsskötsel",
+    "description": "Ändra skötseln på utvalda ytor för att gynna blomning och biologisk mångfald.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-parks-03",
+    "scope": "thematic",
+    "area": "parks",
+    "title": "Utveckla en större variation av livsmiljöer",
+    "description": "Skapa eller utveckla bryn, lundmiljöer, sandmiljöer och ytor där vegetationen får utvecklas genom naturlig succession.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-parks-04",
+    "scope": "thematic",
+    "area": "parks",
+    "title": "Tillför och underhåll artstödjande strukturer",
+    "description": "Arbeta med exempelvis död ved, högstubbar, sandblottor, groddammar och blomytor.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-parks-05",
+    "scope": "thematic",
+    "area": "parks",
+    "title": "Utveckla trädmiljöer med höga naturvärden",
+    "description": "Bevara veteranträd och använd, där det är lämpligt, veteranisering för att skapa strukturer som annars utvecklas i gamla träd.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-forest-01",
+    "scope": "thematic",
+    "area": "forest",
+    "title": "Ansvar för restaurering av utpekade naturmiljöer",
+    "description": "Utse en person/funktion som ansvarig för att beställa restaureringsinsatser i de miljöer som identifierats som prioriterade i kommunens underlag.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-forest-02",
+    "scope": "thematic",
+    "area": "forest",
+    "title": "Översyn av arrenden",
+    "description": "Se över arrendeavtal i syfte att åstadkomma en ett nyttjande som är så gynnsam som möjligt för biologisk mångfald.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-forest-03",
+    "scope": "thematic",
+    "area": "forest",
+    "title": "Nya arrendemöjligheter",
+    "description": "Inventera kommunens mark för att hitta nya typer av möjliga arrenden (t.ex. skogsbete eller slåtter)",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-forest-04",
+    "scope": "thematic",
+    "area": "forest",
+    "title": "Mål för skogsförvaltning",
+    "description": "Ta fram en gemensam målbild för skogsförvaltningen. Ange en önskad bild av hur skogsinnehavet ska se ut om 100 år och vad som behöver göras idag för att nå dit.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-forest-05",
+    "scope": "thematic",
+    "area": "forest",
+    "title": "Prova nya brukningsformer",
+    "description": "Prova skogsbruk med inriktning på t.ex. ädellövskog eller naturnära skogsbruk",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-forest-06",
+    "scope": "thematic",
+    "area": "forest",
+    "title": "Besluta om kontinuitetsskogsbruk",
+    "description": "Besluta om att kommunens skogsbruk ska ske med metoder som bibehåller trädkontinuitet och som ger en variation i trädslag och åldersstruktur.",
+    "sourceNumber": null
+  }
+];
