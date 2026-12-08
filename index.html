@@ -14,6 +14,8 @@
 .compare-results-cta{display:flex;justify-content:center;margin:26px 0 34px}.compare-results-button{font-size:17px!important;padding:17px 34px!important;border-radius:11px!important;min-width:240px;box-shadow:0 5px 15px rgba(23,74,49,.12)}
 .scale-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:17px 0 7px}.scale-bar:has(.scale-choice:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.scale-choice{cursor:pointer;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;border:1px solid #d5e0d7;border-radius:10px;padding:10px 4px;background:#fafcf9;text-align:center}.scale-choice:has(input:checked){background:#e2f1e7;border-color:#377958;box-shadow:0 0 0 1px #377958}.scale-choice input{accent-color:#28734e}.scale-value{font-size:15px;font-weight:750}.scale-label{font-size:12px;line-height:1.3;min-height:30px}.unknown-choice{display:flex;align-items:center;gap:9px;font-size:13px;margin:5px 0 0;cursor:pointer}.unknown-choice input,.action-select input{accent-color:#27724d}.actions-menu{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.actions-menu .btn{font-size:13px}.actions-menu .active-area{background:#e1f0e5;border-color:#37805c;color:#163f2e}.action-select{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;cursor:pointer;font-size:13px;font-weight:650}.action-select input{margin-top:3px;transform:scale(1.25)}.action-export-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}.benchmark-empty{background:#f4f7f3;border:1px solid #dce5dc;border-radius:10px;padding:15px 17px;font-size:13px;color:#51665a}@media(max-width:600px){.scale-bar{gap:3px}.scale-choice{padding:9px 2px}.scale-label{font-size:10px}.panel{padding:17px}}
 .actions-menu button{border:1px solid #c9d8cd;background:#fff;color:#2e5841;padding:9px 13px;border-radius:20px;cursor:pointer}.actions-menu button.active-area{background:#dcefe1;border-color:#499269;font-weight:700}.action-card .q-head>div:last-child{flex:1;min-width:0}.action-description{line-height:1.55}.action-export-tools .btn:disabled{opacity:.55;cursor:not-allowed}
+.scale-choice .scale-label{font-weight:750}.scale-choice .scale-label:empty{display:none}
+.github-edit-form{margin:18px 0;padding:19px;border:1px solid #d5e0d7;border-radius:12px;background:#f8fbf7}.github-edit-form label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}.github-edit-form input,.github-edit-form textarea{display:block;width:100%;padding:10px 12px;border:1px solid #b6c8bd;border-radius:8px;background:#fff}.github-edit-form textarea{min-height:110px;resize:vertical}.github-edit-form .tiny{font-size:12px;color:#51665a}.github-edit-form .tools{margin-top:13px}.github-edit-form .edit-status{font-size:13px;margin-top:12px}.github-edit-form .edit-status.error{color:#ad2929}.github-edit-form .edit-status.ok{color:#1d6b3f}
 </style>
 <style>
 .action-group{border:1px solid var(--border,#dce4df);border-radius:14px;margin:0 0 18px;overflow:hidden}
@@ -26,7 +28,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.0 (2026-12-08) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.1 (2026-12-08) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261208-1"></script>
 <script src="survey-questions-2026.js?v=20261208-1"></script>
 <script src="word-export.js?v=20261208-1"></script>
@@ -78,16 +80,105 @@ function renderQuestion(q,index,a){
  for(let score=0;score<=q.maxScore;score++){
   const label=el('label','scale-choice'),radio=el('input');radio.type='radio';radio.name='answer_'+q.id;radio.value=score;radio.checked=state.answers[q.id]===score;
   radio.onchange=()=>{state.answers[q.id]=score;save();render();};
-  const text=score===0?lowest:score===q.maxScore?highest:String(score);
+  const capitalized=text=>text?text.charAt(0).toLocaleUpperCase('sv-SE')+text.slice(1):text;
+  const text=score===0?capitalized(lowest):score===q.maxScore?capitalized(highest):String(score);
   label.append(radio,el('span','scale-value',String(score)),el('span','scale-label',score===0||score===q.maxScore?text:''));scale.append(label);
  }
  card.append(scale);
  const unknown=el('label','unknown-choice'),radio=el('input');radio.type='radio';radio.name='answer_'+q.id;radio.value='unknown';radio.checked=state.answers[q.id]==='unknown'||state.answers[q.id]==='na';
  radio.onchange=()=>{state.answers[q.id]='unknown';save();render();};unknown.append(radio,el('span','','Vet ej / Ej relevant'));card.append(unknown);
+ const editRow=el('div','tools');editRow.style.marginTop='13px';
+ editRow.append(btn(state.editId===q.id?'Stäng frågeredigering':'Redigera frågan i GitHub',()=>{
+   state.editId=state.editId===q.id?null:q.id;render();
+ }));
+ card.append(editRow);
+ if(state.editId===q.id)card.append(githubQuestionEditor(q));
  return card;
 }
-function editor(q,a){let edit=el('div','editform');edit.append(el('div','edit-badge','Redigera – ändringar sparas automatiskt'));function field(label,value,onChange,multi=false){edit.append(el('label','',label));const control=el(multi?'textarea':'input');control.value=value;control.addEventListener('input',()=>{onChange(control.value);save();});edit.append(control);return control;}field('Frågerubrik',q.title,v=>q.title=v);field('Förklaring / exempel',q.detail,v=>q.detail=v,true);edit.append(el('p','small muted','Gemensam svarsskala för alla frågor: 0 Inte uppfyllt, 1 Delvis uppfyllt, 2 Uppfyllt till stor del, 3 Helt uppfyllt.'));const action=el('div','tools');action.style.marginTop='16px';action.append(btn('Visa uppdaterad fråga',()=>{state.editId=null;save();render();},'primary'));let ix=a.questions.indexOf(q);action.append(btn('Flytta upp',()=>{if(ix>0){[a.questions[ix-1],a.questions[ix]]=[a.questions[ix],a.questions[ix-1]];save();render();}}));action.append(btn('Flytta ned',()=>{if(ix<a.questions.length-1){[a.questions[ix+1],a.questions[ix]]=[a.questions[ix],a.questions[ix+1]];save();render();}}));action.append(btn('Ta bort fråga',()=>{if(confirm('Vill du ta bort frågan och dess sparade svar?')){a.questions=a.questions.filter(x=>x.id!==q.id);delete state.answers[q.id];state.editId=null;save();render();}},'danger'));edit.append(action);return edit;}
-function addQuestion(areaId){let a=state.areas.find(x=>x.id===areaId),id='q'+Date.now()+'_'+Math.random().toString(36).slice(2,6);a.questions.push(q(id,'Ny aktivitet','Beskriv vad kommunen gör och vad som ska bedömas.'));state.editId=id;save();render();setTimeout(()=>document.querySelector('.editform')?.scrollIntoView({behavior:'smooth',block:'center'}),0);}
+/* GitHub Pages has no server: only the authenticated editor can publish.
+   Token is used for one request flow and never stored persistently. */
+async function publishQuestionToGithub(id,title,detail,scale,token){
+ const api='https://api.github.com/repos/martenvaster/biodivkommun/contents/survey-questions-2026.js';
+ const headers={
+  'Accept':'application/vnd.github+json',
+  'Authorization':'Bearer '+token,
+  'X-GitHub-Api-Version':'2022-11-28'
+ };
+ const current=await fetch(api+'?ref=main',{headers,cache:'no-store'});
+ if(!current.ok)throw Error('Kunde inte hämta frågefilen från GitHub (HTTP '+current.status+'). Kontrollera åtkomsttoken och behörigheter.');
+ const file=await current.json();
+ if(!file.sha||typeof file.content!=='string')throw Error('GitHub svarade utan filinnehåll eller versions-ID.');
+ const binary=atob(file.content.replace(/\\s/g,''));
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ const content=new TextDecoder().decode(bytes);
+ const prefix='window.BIODIV_QUESTION_CATALOG = ';
+ const p=content.indexOf(prefix);if(p<0)throw Error('Kunde inte identifiera frågekatalogen.');
+ const jsonStart=p+prefix.length, jsonEnd=content.lastIndexOf(';');
+ if(jsonEnd<=jsonStart)throw Error('Felaktigt filformat.');
+ const catalogue=JSON.parse(content.slice(jsonStart,jsonEnd));
+ const incoming=catalogue.flatMap(a=>a.questions).find(q=>q.id===id);
+ const previous=defaults.flatMap(a=>a.questions).find(q=>q.id===id);
+ if(!incoming||!previous)throw Error('Fråge-ID saknas i publicerad katalog.');
+ if(incoming.title!==previous.title||incoming.detail!==previous.detail||incoming.scale!==previous.scale)
+  throw Error('Frågan har redan ändrats i GitHub. Ladda om sidan innan du sparar för att undvika att skriva över någon annans ändringar.');
+ incoming.title=title.trim();
+ incoming.detail=detail.trim();
+ incoming.scale=scale.trim();
+ const output=content.slice(0,jsonStart)+JSON.stringify(catalogue,null,2)+content.slice(jsonEnd);
+ const utf8=new TextEncoder().encode(output);
+ let encoded='';for(let i=0;i<utf8.length;i+=0x8000)encoded+=String.fromCharCode(...utf8.subarray(i,i+0x8000));
+ const payload={
+  message:'Uppdatera självskattningsfråga '+id+' via webbplatsen',
+  content:btoa(encoded),sha:file.sha,branch:'main'
+ };
+ const saved=await fetch(api,{
+  method:'PUT',
+  headers:{...headers,'Content-Type':'application/json'},
+  body:JSON.stringify(payload)
+ });
+ if(!saved.ok){
+  const error=await saved.json().catch(()=>({}));
+  if(saved.status===409||saved.status===422)throw Error('GitHub rapporterar en versionskonflikt. Ladda om och försök igen.');
+  throw Error('GitHub-sparandet misslyckades (HTTP '+saved.status+'): '+(error.message||'Kontrollera behörigheter.'));
+ }
+ return incoming;
+}
+function githubQuestionEditor(q){
+ const form=el('div','github-edit-form');
+ form.append(el('h3','','Redigera frågan och publicera i GitHub'));
+ form.append(el('p','tiny','Ändringen skrivs direkt till grenen main i repositoryt martenvaster/biodivkommun. GitHub Pages kan behöva publicera om webbplatsen innan ändringen syns för andra. En finfördelad åtkomsttoken krävs med behörigheten Contents: Read and write för endast detta repository. Token sparas inte i webbläsaren.'));
+ const titleInput=el('input');titleInput.value=q.title;
+ const detailInput=el('textarea');detailInput.value=q.detail;
+ const scaleInput=el('input');scaleInput.value=q.scale;
+ const tokenInput=el('input');tokenInput.type='password';tokenInput.autocomplete='off';tokenInput.placeholder='GitHub fine-grained token';tokenInput.spellcheck=false;
+ const lbl=(text,control)=>{const label=el('label','',text);form.append(label,control);};
+ lbl('Frågetext',titleInput);lbl('Förklaring / exempel',detailInput);
+ lbl('Skalans ändpunkter (högsta nivå – lägsta nivå)',scaleInput);
+ lbl('GitHub-åtkomsttoken för publicering',tokenInput);
+ form.append(el('p','tiny','Skalan behåller samma antal nivåer. Ändra bara ändpunkternas texter här.'));
+ const status=el('p','edit-status','');
+ status.setAttribute('role','status');
+ const buttons=el('div','tools');
+ const saveButton=btn('Spara i GitHub',async()=>{
+  const title=titleInput.value.trim(),detail=detailInput.value,scale=scaleInput.value.trim(),token=tokenInput.value.trim();
+  if(!title||!scale.includes('–')&&!scale.includes('-')||!token){status.className='edit-status error';status.textContent='Ange frågetext, två skaländpunkter separerade med tankstreck och GitHub-token.';return;}
+  if(!confirm('Publicera ändringarna för fråga '+q.id+' direkt till GitHub?'))return;
+  saveButton.disabled=true;status.className='edit-status';status.textContent='Sparar till GitHub…';
+  try{
+   const updated=await publishQuestionToGithub(q.id,title,detail,scale,token);
+   Object.assign(q,{title:updated.title,detail:updated.detail,scale:updated.scale});
+   const base=defaults.flatMap(a=>a.questions).find(x=>x.id===q.id);
+   if(base)Object.assign(base,{title:updated.title,detail:updated.detail,scale:updated.scale});
+   state.editId=null;render();
+   notify('Ändringen sparades i GitHub. Den blir synlig för alla när sidan publicerats.');
+  }catch(err){
+   status.className='edit-status error';status.textContent=err.message;
+  }finally{tokenInput.value='';saveButton.disabled=false;}
+ },'primary');
+ buttons.append(saveButton,btn('Avbryt',()=>{state.editId=null;render();}));
+ form.append(buttons,status);
+ return form;
+}
 function generateTestAnswers(){
   const all=questions();
   const existing=all.some(q=>state.answers[q.id]!==undefined);
@@ -317,7 +408,7 @@ function renderVersionHistory(root){
 
 function renderManage(main){
  const p=el('section','panel');
- p.append(el('div','eyebrow','Administration'),el('h2','','Resultat och säkerhetskopior'),el('p','muted','Frågor, åtgärdsförslag och grupperingar publiceras gemensamt från GitHub. Här sparas bara dina självskattningssvar och visningsinställningar lokalt. Ändringar i åtgärdsbanken görs via GitHub, inte i denna webbläsare.'));
+ p.append(el('div','eyebrow','Administration'),el('h2','','Resultat och säkerhetskopior'),el('p','muted','Frågor och åtgärder publiceras från GitHub. Självskattningssvaren sparas lokalt. Frågorna kan ändras via Redigera frågan i GitHub på kartläggningssidan; publicering kräver en personlig åtkomsttoken med begränsad skrivbehörighet.'));
  const row=el('div','tools');
  row.append(btn('Exportera allt som JSON',exportJSON,'primary'));
  row.append(btn('Importera svar från JSON',()=>document.getElementById('import-file').click()));
