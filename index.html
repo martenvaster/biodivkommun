@@ -108,7 +108,7 @@ async function publishQuestionToGithub(id,title,detail,scale,token){
  if(!current.ok)throw Error('Kunde inte hämta frågefilen från GitHub (HTTP '+current.status+'). Kontrollera åtkomsttoken och behörigheter.');
  const file=await current.json();
  if(!file.sha||typeof file.content!=='string')throw Error('GitHub svarade utan filinnehåll eller versions-ID.');
- const binary=atob(file.content.replace(/\\s/g,''));
+ const binary=atob(file.content.replace(/\s/g,''));
  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
  const content=new TextDecoder().decode(bytes);
  const prefix='window.BIODIV_QUESTION_CATALOG = ';
