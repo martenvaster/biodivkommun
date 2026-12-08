@@ -2,7 +2,7 @@
 /* Separat lagring av egna redigeringar, svar och lokala versionskopior.
    Grundfrågorna ligger kvar i index.html och uppdateras från GitHub. */
 const BIODIV_CONFIG_KEY='biodiv-own-edits-v3';
-const BIODIV_ANSWERS_KEY='biodiv-survey-answers-v3';
+const BIODIV_ANSWERS_KEY='biodiv-survey-answers-v5';
 const BIODIV_META_KEY='biodiv-view-meta-v3';
 const BIODIV_HISTORY_KEY='biodiv-edit-history-v3';
 const BIODIV_LEGACY_BACKUP='biodiv-legacy-backup-v1';
@@ -71,12 +71,8 @@ function applyEditableConfig(cfg){
    Only respondent answers and view metadata remain local. */
 function loadPersistedState(){
  const st=initial();
- let answers=readStoredJSON(BIODIV_ANSWERS_KEY,null);
- if(!answers||typeof answers!=='object'||Array.isArray(answers)){
-  const legacy=readStoredJSON(STORAGE,null);
-  answers=legacy&&legacy.answers&&typeof legacy.answers==='object'?legacy.answers:{};
- }
- st.answers=answers;
+ const answers=readStoredJSON(BIODIV_ANSWERS_KEY,{});
+ st.answers=answers&&typeof answers==='object'&&!Array.isArray(answers)?answers:{};
  const meta=readStoredJSON(BIODIV_META_KEY,{});
  if(typeof meta.municipality==='string')st.municipality=meta.municipality;
  if(st.areas.some(a=>a.id===meta.selectedArea))st.selectedArea=meta.selectedArea;
