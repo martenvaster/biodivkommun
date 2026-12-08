@@ -189,7 +189,7 @@ window.BIODIV_QUESTION_CATALOG = [
       },
       {
         "id": "s2",
-        "title": "Kommunen bedriver ett aktivt arbete med att restaurera våtmarker, vattendrag och andra vattenmiljöer på kommunal mark",
+        "title": "Kommunen bedriver ett aktivt arbete med att restaurera våtmarker, vattendrag och andra vattenmiljöer på sin egen mark",
         "detail": "Exempelvis återvätning, borttagning av vandringshinder eller förbättring av vattenmiljöer.",
         "scale": "Systematiskt – inte alls",
         "maxScore": 4
