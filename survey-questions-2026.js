@@ -242,6 +242,13 @@ window.BIODIV_QUESTION_CATALOG = [
         "detail": "Exempelvis projekt tillsammans med vattenråd eller länsstyrelse.",
         "scale": "Ofta – aldrig",
         "maxScore": 4
+      },
+      {
+        "id": "c5",
+        "title": "Kommunen erbjuder formell rådgivning till privatpersoner, föreningar och företag som vill gynna biologisk mångfald på sin mark.",
+        "detail": "",
+        "scale": "Stämmer helt och hållet – Stämmer inte",
+        "maxScore": 4
       }
     ]
   }
