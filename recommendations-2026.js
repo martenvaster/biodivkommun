@@ -57,6 +57,14 @@ window.BIODIV_ACTIONS = [
     "sourceNumber": "8"
   },
   {
+    "id": "st-all-15",
+    "scope": "structural",
+    "area": "all",
+    "title": "Utveckla en modell för ekologisk kompensation",
+    "description": "Ta fram riktlinjer och arbetssätt för när ekologisk kompensation ska användas, hur kompensationsbehovet ska bedömas samt hur genomförande, finansiering, långsiktig skötsel och uppföljning ska säkerställas.",
+    "sourceNumber": null
+  },
+  {
     "id": "st-all-08",
     "scope": "structural",
     "area": "all",
@@ -166,6 +174,14 @@ window.BIODIV_ACTIONS = [
     "area": "planning",
     "title": "Låt grönytors funktion vara styrande för detaljplanens bestämmelser",
     "description": "Skapa ett arbetssätt som låter beröra aktörer enas om vilka funktioner som grönytor och naturbaserade lösningar (t.ex. dagvattendammar) ska leverera, så att rätt planbestämmelse och huvudmannaskap kan anges i planen.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-planning-04",
+    "scope": "thematic",
+    "area": "planning",
+    "title": "Inför miniminivåer för ekologisk funktion i detaljplanering",
+    "description": "Ta fram och tillämpa ekologiska kvalitetskrav i planeringen, exempelvis för funktionell grönyta, jordvolym, träd, habitat och ekologiska samband. Använd planeringsmål, gestaltningskrav eller avtalade genomförandekrav som fungerar även när grönytefaktor inte används.",
     "sourceNumber": null
   },
   {
