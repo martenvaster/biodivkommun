@@ -33,6 +33,26 @@
  .result-row .score{font-size:14px;min-width:95px}
 }
 
+/* Simulerad jämförelse – tre tydligt åtskilda serier, inga verkliga kommunvärden. */
+.demo-benchmark-intro{margin:8px 0 15px;line-height:1.55}
+.demo-benchmark-label{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--sekom-blue-dark);margin:0 0 8px}
+.demo-legend{display:flex;gap:12px 22px;flex-wrap:wrap;margin:15px 0 20px;font-size:13px;font-weight:650}
+.demo-legend-item{display:flex;align-items:center;gap:8px}
+.demo-legend-swatch{display:inline-block;width:15px;height:15px;border-radius:3px;flex-shrink:0}
+.demo-legend-swatch.own{background:var(--sekom-blue)}
+.demo-legend-swatch.all{background:var(--forest)}
+.demo-legend-swatch.sekom{background:#DBAD06}
+.demo-benchmark-row{border-top:1px solid var(--border);padding:16px 0}
+.demo-benchmark-row h3{font-size:15px;margin:0 0 12px}
+.demo-benchmark-line{display:grid;grid-template-columns:145px minmax(0,1fr) 65px;align-items:center;gap:12px;margin:8px 0;font-size:13px}
+.demo-benchmark-track{height:13px;background:#EAF3F8;border-radius:7px;overflow:hidden}
+.demo-benchmark-fill{height:100%;border-radius:7px}
+.demo-benchmark-fill.own{background:var(--sekom-blue)}
+.demo-benchmark-fill.all{background:var(--forest)}
+.demo-benchmark-fill.sekom{background:#DBAD06}
+.demo-benchmark-value{text-align:right;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink)}
+.demo-benchmark-actions{display:flex;justify-content:flex-end;margin-top:12px}
+@media(max-width:550px){.demo-benchmark-line{grid-template-columns:106px minmax(0,1fr) 52px;gap:7px;font-size:11px}}
 /* Grön-gul-blå provpalett inspirerad av SEKOM – visuellt tema v5.29.
    Färgerna är en föreslagen tolkning, inte SEKOM:s officiella profilfärger. */
 :root{
@@ -139,7 +159,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <button type="button" class="btn primary" id="start-tool" disabled>Starta verktyget →</button>
   <p class="landing-note">Dina svar sparas endast i den här webbläsaren. Kommunvalet innebär ingen inloggning.</p>
  </div>
-</section><section class="hero" id="app-hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Hur mycket arbetar kommunen med biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden. Om du behöver hjälp av en kollega för att besvara en fråga kan du enkelt kopiera frågan och svarsskalan till urklipp genom att klicka på knappen ”Kopiera fråga och skala”.</p></section><div class="shell" id="app-shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.37 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+</section><section class="hero" id="app-hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Hur mycket arbetar kommunen med biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden. Om du behöver hjälp av en kollega för att besvara en fråga kan du enkelt kopiera frågan och svarsskalan till urklipp genom att klicka på knappen ”Kopiera fråga och skala”.</p></section><div class="shell" id="app-shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.38 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261209-34"></script>
 <script src="survey-questions-2026.js?v=20261209-26"></script>
 <script src="word-export.js?v=20261208-1"></script>
@@ -448,6 +468,55 @@ function actionExportToolbar(){
  }));
  return tools;
 }
+let demoBenchmarkSeed=1;
+function simulatedBenchmarkValue(areaId,group){
+ // Deterministic pseudo-random demo values within 0–4; unchanged until the user regenerates.
+ const key=areaId+':'+group+':'+demoBenchmarkSeed;
+ let hash=2166136261;
+ for(let i=0;i<key.length;i++){hash=Math.imul(hash^key.charCodeAt(i),16777619)>>>0;}
+ return Math.round((1.45+(hash/4294967295)*1.75)*100)/100;
+}
+function renderSimulatedComparison(){
+ const section=el('section','panel');
+ section.append(el('div','demo-benchmark-label','Simulerade jämförelsedata'),el('h2','','Hur ligger kommunen till jämfört med andra?'));
+ section.append(el('p','muted demo-benchmark-intro','Illustration med slumpade exempelvärden för Alla kommuner och SEKOM-kommuner. Dessa värden bygger inte på insamlade enkätsvar och ska inte tolkas som verkliga genomsnitt. Din kommuns resultat hämtas från dina egna svar.'));
+ const legend=el('div','demo-legend');
+ [['own','Din kommun'],['all','Alla kommuner (simulerat)'],['sekom','SEKOM-kommuner (simulerat)']].forEach(([name,label])=>{
+  const item=el('div','demo-legend-item');
+  item.append(el('span','demo-legend-swatch '+name),el('span','',label));
+  legend.append(item);
+ });
+ section.append(legend);
+ function addBar(container,name,label,value){
+  const line=el('div','demo-benchmark-line');
+  const track=el('div','demo-benchmark-track'),fill=el('div','demo-benchmark-fill '+name);
+  fill.style.width=value===null?'0%':(100*Math.max(0,Math.min(4,value))/4)+'%';
+  track.append(fill);
+  line.append(el('span','',label),track,el('strong','demo-benchmark-value',value===null?'Ej svarat':value.toFixed(2)+' / 4'));
+  container.append(line);
+ }
+ const overall=el('div','demo-benchmark-row');
+ overall.append(el('h3','','Genomsnitt för hela självskattningen'));
+ addBar(overall,'own','Din kommun',allStats().avg);
+ addBar(overall,'all','Alla kommuner',simulatedBenchmarkValue('overall','all'));
+ addBar(overall,'sekom','SEKOM-kommuner',simulatedBenchmarkValue('overall','sekom'));
+ section.append(overall);
+ [...state.areas].sort((a,b)=>(stats(a).avg??Infinity)-(stats(b).avg??Infinity)).forEach(a=>{
+  const group=el('div','demo-benchmark-row');
+  group.append(el('h3','',a.name));
+  addBar(group,'own','Din kommun',stats(a).avg);
+  addBar(group,'all','Alla kommuner',simulatedBenchmarkValue(a.id,'all'));
+  addBar(group,'sekom','SEKOM-kommuner',simulatedBenchmarkValue(a.id,'sekom'));
+  section.append(group);
+ });
+ const actions=el('div','demo-benchmark-actions');
+ actions.append(btn('Slumpa nya jämförelsevärden',()=>{
+  demoBenchmarkSeed++;
+  render();
+ }));
+ section.append(actions);
+ return section;
+}
 function renderResults(main){
  const results=el('section','panel');
  results.append(el('div','eyebrow','Sammanställning'),el('h2','','Resultat – svagast till starkast'),el('p','muted','Områdena sorteras efter genomsnittlig aktivitetsnivå. Låga poäng visar var utvecklingsbehoven kan vara störst. Vet ej / Ej relevant ingår inte i genomsnitten. Ja/Nej normeras till 0 eller 4 för jämförbarhet.'));
@@ -467,19 +536,7 @@ function renderResults(main){
   r.append(name,bg,el('span','score',formatAverage(st.avg)),act);chart.append(r);
  });
  results.append(chart);main.append(results);
- const benchmark=el('section','panel');benchmark.append(el('h2','','Genomsnitt för alla som svarat'));
- const benchText=el('p','benchmark-empty','Kontrollerar om ett gemensamt resultat finns publicerat…');benchmark.append(benchText);main.append(benchmark);
- fetch('aggregate-results.json?v=20261208-1',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('ingen datakälla');return r.json();}).then(data=>{
-  if(data.questionSet!=='2026-12-08'||!(data.respondents>0)||!data.areaAverages){
-   benchText.textContent='Inget gemensamt genomsnitt finns ännu. Webbplatsen samlar för närvarande inte in enkätsvar centralt; inga påhittade jämförelsevärden visas.';
-   return;
-  }
-  benchText.textContent='Genomsnitt baserat på '+data.respondents+' faktiskt insamlade svar, enligt publicerad sammanställning.';
-  for(const a of state.areas){
-   const value=data.areaAverages[a.id];if(typeof value!=='number'||value<0||value>4)continue;
-   const line=el('div','result-row');line.append(el('span','result-area-name',a.name),el('strong','score',value.toFixed(2)+' / 4'));benchmark.append(line);
-  }
- }).catch(()=>{benchText.textContent='Det finns ännu ingen ansluten gemensam datainsamling. Dina svar sparas endast lokalt, så ett genomsnitt för alla svarande kan inte beräknas.';});
+ main.append(renderSimulatedComparison());
  const choose=el('section','panel');choose.append(el('h2','','Åtgärdsförslag'),el('p','muted small','Välj övergripande eller tematiska åtgärder. Kryssa i förslagen du vill ta med i en Word-export.'),areaListButtons(),actionExportToolbar());
  main.append(choose);
  const tools=el('section','panel'),bar=el('div','tools');
