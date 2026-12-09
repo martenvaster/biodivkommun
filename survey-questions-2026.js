@@ -102,6 +102,13 @@ window.BIODIV_QUESTION_CATALOG = [
         "detail": "",
         "scale": "Stämmer helt och hållet – Stämmer inte alls",
         "maxScore": 4
+      },
+      {
+        "id": "b6",
+        "title": "Kommunen använder en miljöcertifiering för byggprojekt som inkluderar krav beträffande biologisk mångfald",
+        "detail": "",
+        "scale": "Alltid – aldrig",
+        "maxScore": 4
       }
     ]
   },
@@ -122,13 +129,6 @@ window.BIODIV_QUESTION_CATALOG = [
         "title": "Fastighetsförvaltningen är inriktad på att gynna biologisk mångfald",
         "detail": "Till exempel att skolgårdar eller tomtmark förändras för att gynna biologisk mångfald",
         "scale": "Systematiskt – inte alls",
-        "maxScore": 4
-      },
-      {
-        "id": "b6",
-        "title": "Kommunen använder en miljöcertifiering för byggprojekt som inkluderar krav beträffande biologisk mångfald",
-        "detail": "",
-        "scale": "Alltid – aldrig",
         "maxScore": 4
       }
     ]
