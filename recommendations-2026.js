@@ -84,7 +84,7 @@ window.BIODIV_ACTIONS = [
     "id": "st-all-10",
     "scope": "thematic",
     "area": "parks",
-    "title": "Naturvård som del av ordinarie driftsystem",
+    "title": "Integrera naturvård i ordinarie driftsystem",
     "description": "Integrera ekologiska mål i skötselklasser, driftregister, driftsupphandlingar och interna uppdrag.",
     "sourceNumber": "13"
   },
