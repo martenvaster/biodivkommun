@@ -44,7 +44,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.8 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.9 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261209-3"></script>
 <script src="survey-questions-2026.js?v=20261209-5"></script>
 <script src="word-export.js?v=20261208-1"></script>
@@ -53,8 +53,11 @@
 'use strict';
 const STORAGE='biodiv-municipality-prototype-v1';
 const COMMON_OPTIONS=['0','1','2','3','4'];
-const defaults=window.BIODIV_QUESTION_CATALOG;
-if(!Array.isArray(defaults)||!defaults.length)throw Error('Frågekatalog saknas');
+/* Tillfälligt inaktiverade verksamhetsområden. Ta bort ID:t ur listan för att återaktivera. */
+const INACTIVE_AREA_IDS=new Set(['property']); // Fastighetsförvaltning (tidigare område 4)
+const completeQuestionCatalog=window.BIODIV_QUESTION_CATALOG;
+if(!Array.isArray(completeQuestionCatalog)||!completeQuestionCatalog.length)throw Error('Frågekatalog saknas');
+const defaults=completeQuestionCatalog.filter(a=>!INACTIVE_AREA_IDS.has(a.id));
 const clone=x=>JSON.parse(JSON.stringify(x));
 const baseActions=Array.isArray(window.BIODIV_ACTIONS)?window.BIODIV_ACTIONS:[];
 function initial(){return {version:2,areas:clone(defaults),answers:{},actionEdits:{},extraActions:[],hiddenActionIds:[],selectedArea:'knowledge',tab:'survey',editId:null,municipality:'',modified:new Date().toISOString()};}
@@ -91,7 +94,7 @@ function render(){metrics();
 const actionsView=state.tab==='actions';
 document.getElementById('hero-kicker').textContent=actionsView?'Åtgärdsförslag':state.tab==='results'?'Resultat':'Kartläggning';
 document.getElementById('hero-title').textContent=actionsView?'Välj åtgärder för biologisk mångfald':'Vad gör kommunen idag för att främja biologisk mångfald?';
-document.getElementById('hero-desc').textContent=actionsView?'Ta del av förslag på åtgärder som har hämtats från vägledningar, forskning och exempel från andra kommuner':'Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.';
+document.getElementById('hero-desc').textContent=actionsView?'Ta del av förslag på åtgärder som har hämtats från vägledningar, forskning och exempel från andra kommuner':'Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.';
 document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===state.tab));const sb=document.getElementById('sidebar'),main=document.getElementById('main');const shell=main.closest('.shell');if(shell)shell.classList.toggle('full-width-results',state.tab==='results'||state.tab==='compare'||state.tab==='actions');sb.replaceChildren();main.replaceChildren();if(state.tab==='survey'){renderSidebar(sb);renderSurvey(main);}else if(state.tab==='results'){renderResults(main);}else if(state.tab==='actions'){renderActions(main);}else if(state.tab==='compare'){renderResults(main);}else renderManage(main);}
 function renderSidebar(sb){sb.append(el('h2','','Verksamhetsområden'));const list=el('div','side-list');state.areas.forEach((a,i)=>{const s=stats(a),b=el('button','area-btn'+(state.selectedArea===a.id?' active':''));b.type='button';b.append(el('span','area-num',String(i+1)),el('span','',a.name),el('em','',s.answered+'/'+s.total));b.onclick=()=>{state.selectedArea=a.id;state.editId=null;save();render();window.scrollTo({top:0,behavior:'smooth'});};list.append(b);});sb.append(list);}
 function renderSurvey(main){let a=area(),n=state.areas.indexOf(a),p=el('section','panel');const head=el('div','panel-head'),h=el('div');h.append(el('div','eyebrow','Område '+(n+1)+' av '+state.areas.length),el('h2','',a.name),el('p','muted small',a.intro));head.append(h,el('span','tag',stats(a).answered+' av '+a.questions.length+' besvarade'));p.append(head);main.append(p);const quick=el('div','tools');quick.style.margin='0 0 16px';quick.append(btn('Slumpa fram testresultat',generateTestAnswers));main.append(quick);const list=el('div','questions');a.questions.forEach((q,i)=>list.append(renderQuestion(q,i,a)));main.append(list);const end=el('section','panel');end.style.marginTop='20px';const actions=el('div','tools');actions.append(btn('Se tematiska åtgärder',()=>showActions(a.id)));if(n<state.areas.length-1)actions.append(btn('Nästa område →',()=>{state.selectedArea=state.areas[n+1].id;save();render();window.scrollTo({top:0,behavior:'smooth'});}));else actions.append(btn('Visa resultat →',()=>{state.tab='results';render();window.scrollTo({top:0,behavior:'smooth'});}));end.append(actions);main.append(end);}
