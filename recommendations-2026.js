@@ -399,5 +399,13 @@ window.BIODIV_ACTIONS = [
     "title": "Integrera biologisk mångfald i gestaltningsprogram",
     "description": "För in krav och principer för biologisk mångfald i gestaltningsprogram och säkerställ att de tillämpas i projekteringsskedet.",
     "sourceNumber": null
+  },
+  {
+    "id": "th-land-08",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Byggnadscertifiering för biologisk mångfald",
+    "description": "Använd eller ställ om möjligt krav på en byggnadscertifiering som har kriterier för att främja biologisk mångfald.",
+    "sourceNumber": null
   }
 ];
