@@ -285,7 +285,7 @@ window.BIODIV_ACTIONS = [
     "scope": "thematic",
     "area": "parks",
     "title": "Tillför och underhåll artstödjande strukturer",
-    "description": "Arbeta med exempelvis död ved, högstubbar, sandblottor, groddammar och blomytor.",
+    "description": "Utse en person med ansvar för utsättning och underhåll av biholkar, fågelholkar, död ved och högstubbar, eller bygg upp ett arbetssätt där detta ingår i ordinarie drift.",
     "sourceNumber": null
   },
   {
