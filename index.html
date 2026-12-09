@@ -13,7 +13,7 @@
 .shell.full-width-results{grid-template-columns:minmax(0,1fr)}.shell.full-width-results .side{display:none}
 .compare-results-cta{display:flex;justify-content:center;margin:26px 0 34px}.compare-results-button{font-size:17px!important;padding:17px 34px!important;border-radius:11px!important;min-width:240px;box-shadow:0 5px 15px rgba(23,74,49,.12)}
 .scale-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:17px 0 7px}.scale-bar:has(.scale-choice:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.scale-choice{cursor:pointer;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;border:1px solid #d5e0d7;border-radius:10px;padding:10px 4px;background:#fafcf9;text-align:center}.scale-choice:has(input:checked){background:#e2f1e7;border-color:#377958;box-shadow:0 0 0 1px #377958}.scale-choice input{accent-color:#28734e}.scale-value{font-size:15px;font-weight:750}.scale-label{font-size:12px;line-height:1.3;min-height:30px}.unknown-choice{display:flex;align-items:center;gap:9px;font-size:13px;margin:5px 0 0;cursor:pointer}.unknown-choice input,.action-select input{accent-color:#27724d}.actions-menu{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.actions-menu .btn{font-size:13px}.actions-menu .active-area{background:#e1f0e5;border-color:#37805c;color:#163f2e}.action-select{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;cursor:pointer;font-size:13px;font-weight:650}.action-select input{margin-top:3px;transform:scale(1.25)}.action-export-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:15px 0}.benchmark-empty{background:#f4f7f3;border:1px solid #dce5dc;border-radius:10px;padding:15px 17px;font-size:13px;color:#51665a}@media(max-width:600px){.scale-bar{gap:3px}.scale-choice{padding:9px 2px}.scale-label{font-size:10px}.panel{padding:17px}}
-.actions-menu button{border:1px solid #c9d8cd;background:#fff;color:#2e5841;padding:9px 13px;border-radius:20px;cursor:pointer}.actions-menu button.active-area{background:#dcefe1;border-color:#499269;font-weight:700}.action-card .q-head>div:last-child{flex:1;min-width:0}.action-description{line-height:1.55}.action-export-tools .btn:disabled{opacity:.55;cursor:not-allowed}
+.actions-menu button{border:1px solid #c9d8cd;background:#fff;color:#2e5841;padding:9px 13px;border-radius:20px;cursor:pointer}.actions-menu button.active-area{background:#dcefe1;border-color:#499269;font-weight:700}.action-card .q-head>div:last-child{flex:1;min-width:0}.action-description{line-height:1.55}.action-card .action-select{margin:18px 0 0;padding-top:12px;border-top:1px solid #e6ece7;font-size:14px}.action-export-tools .btn:disabled{opacity:.55;cursor:not-allowed}
 .scale-choice .scale-label{font-weight:750}.scale-choice .scale-label:empty{display:none}
 .github-edit-form{margin:18px 0;padding:19px;border:1px solid #d5e0d7;border-radius:12px;background:#f8fbf7}.github-edit-form label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}.github-edit-form input,.github-edit-form textarea{display:block;width:100%;padding:10px 12px;border:1px solid #b6c8bd;border-radius:8px;background:#fff}.github-edit-form textarea{min-height:110px;resize:vertical}.github-edit-form .tiny{font-size:12px;color:#51665a}.github-edit-form .tools{margin-top:13px}.github-edit-form .edit-status{font-size:13px;margin-top:12px}.github-edit-form .edit-status.error{color:#ad2929}.github-edit-form .edit-status.ok{color:#1d6b3f}
 /* Resultatlista v5.2: tydligare namn, plats för poäng och åtgärdsknappar. */
@@ -44,9 +44,9 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.3 (2026-12-08) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.4 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261208-1"></script>
-<script src="survey-questions-2026.js?v=20261208-4"></script>
+<script src="survey-questions-2026.js?v=20261209-1"></script>
 <script src="word-export.js?v=20261208-1"></script>
 <script src="persistence.js?v=20261208-1"></script>
 <script>
@@ -60,6 +60,14 @@ const baseActions=Array.isArray(window.BIODIV_ACTIONS)?window.BIODIV_ACTIONS:[];
 function initial(){return {version:2,areas:clone(defaults),answers:{},actionEdits:{},extraActions:[],hiddenActionIds:[],selectedArea:'knowledge',tab:'survey',editId:null,municipality:'',modified:new Date().toISOString()};}
 let state=loadPersistedState();
 if(!state.answers)state.answers={};
+/* Previously l5 used 0=Nej, 1=Ja; now it uses 0–4. Preserve Ja as maximum. */
+try{
+ const migrationKey='biodiv-l5-scale-migrated-20261209';
+ if(!localStorage.getItem(migrationKey)){
+  if(state.answers.l5===1){state.answers.l5=4;writePersistedState(state);}
+  localStorage.setItem(migrationKey,'1');
+ }
+}catch(err){console.warn('Lokal skaluppdatering kunde inte sparas.',err);}
 if(!state.actionEdits||typeof state.actionEdits!=='object')state.actionEdits={};
 if(!Array.isArray(state.extraActions))state.extraActions=[];
 if(!Array.isArray(state.hiddenActionIds))state.hiddenActionIds=[];
@@ -332,10 +340,11 @@ function renderActions(main){
    persistActionSelection();render();
   };
   select.append(box,el('span','',box.checked?'Vald för export':'Välj för export'));
-  content.append(select,el('h3','',act.title));
+  content.append(el('h3','',act.title));
   if(act.description){
    const desc=el('p','action-description',act.description);desc.style.whiteSpace='pre-line';content.append(desc);
   }
+  content.append(select);
   top.append(el('span','q-index',String(i+1)),content);
   card.append(top);main.append(card);
  });
