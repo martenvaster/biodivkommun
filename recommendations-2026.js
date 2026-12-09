@@ -1,4 +1,4 @@
-/* Tematiska och strukturella åtgärder, ordagrant baserade på användarens Word-tabeller (2026-12-08). */
+/* Tematiska och strukturella åtgärder. Åtgärd 10 flyttad till parkskötsel 2026-12-09. */
 window.BIODIV_ACTIONS = [
   {
     "id": "st-all-01",
@@ -74,8 +74,8 @@ window.BIODIV_ACTIONS = [
   },
   {
     "id": "st-all-10",
-    "scope": "structural",
-    "area": "all",
+    "scope": "thematic",
+    "area": "parks",
     "title": "Naturvård som del av ordinarie driftsystem",
     "description": "Integrera ekologiska mål i skötselklasser, driftregister, driftsupphandlingar och interna uppdrag.",
     "sourceNumber": "13"
