@@ -180,8 +180,8 @@ window.BIODIV_ACTIONS = [
     "id": "th-planning-04",
     "scope": "thematic",
     "area": "planning",
-    "title": "Inför miniminivåer för ekologisk funktion i detaljplanering",
-    "description": "Ta fram och tillämpa ekologiska kvalitetskrav i planeringen, exempelvis för funktionell grönyta, jordvolym, träd, habitat och ekologiska samband. Använd planeringsmål, gestaltningskrav eller avtalade genomförandekrav som fungerar även när grönytefaktor inte används.",
+    "title": "Ekologiska funktioner i uppdragsbeställning",
+    "description": "Låt bevarande och utvecklande av ekologiska funktioner vara ett uttalat syfte med detaljplanen. Tydliggör detta i samband med att den formella uppdragsbeställningen ges.",
     "sourceNumber": null
   },
   {
