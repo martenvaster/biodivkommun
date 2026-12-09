@@ -97,6 +97,22 @@ header .brand small{color:var(--lime)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
 @media print{body,:root{background:#FFFFFF}.hero{background:#FFFFFF}.panel,.q{box-shadow:none}}
 
+
+/* Startsida och kommunval */
+[hidden]{display:none!important}
+.landing-screen{min-height:calc(100vh - 200px);display:grid;place-items:center;padding:56px 0 70px}
+.landing-card{width:min(100%,660px);background:#fff;border:1px solid var(--border);border-radius:22px;padding:clamp(25px,5vw,52px);box-shadow:0 12px 45px #254A3020}
+.landing-card h1{color:var(--forest-deep);font-size:clamp(30px,5vw,43px);line-height:1.16;letter-spacing:-.03em;margin:12px 0 18px}
+.landing-card p{color:#4C6653;line-height:1.6;margin:0 0 25px}
+.landing-card label{display:block;color:var(--ink);font-weight:750;margin:0 0 9px}
+.landing-card select{width:100%;border:1.5px solid #A7C9A6;border-radius:10px;background:#FBFCF8;color:var(--ink);padding:14px 15px;font-size:16px;margin-bottom:18px}
+.landing-card #start-tool{display:block;width:100%;padding:14px;font-size:16px;border-radius:10px}
+.landing-card #start-tool:disabled{opacity:.55;cursor:not-allowed}
+.landing-card .landing-note{font-size:12px;margin:17px 0 0;color:#627765}
+.municipality-info{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:15px 0}
+#app-nav[hidden],#app-hero[hidden],#app-shell[hidden],#landing[hidden]{display:none!important}
+@media(max-width:590px){.landing-screen{padding:30px 0 48px;min-height:auto}}
+
 </style>
 <style>
 .action-group{border:1px solid var(--border,#dce4df);border-radius:14px;margin:0 0 18px;overflow:hidden}
@@ -108,8 +124,18 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand"><small>Självskattning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Självskattning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.19 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<header><div class="wrap"><div class="brand"><small>Självskattning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" id="app-nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Självskattning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
+<div class="wrap"><section id="landing" class="landing-screen" aria-labelledby="landing-title">
+ <div class="landing-card">
+  <div class="eyebrow">Biologisk mångfald i kommunen</div>
+  <h1 id="landing-title">Välkommen till självskattningen</h1>
+  <p>Välj din kommun för att undersöka hur kommunen arbetar med biologisk mångfald. Du kan sedan besvara frågor, se resultat och ta del av åtgärdsförslag.</p>
+  <label for="municipality-select">Välj kommun</label>
+  <select id="municipality-select" required><option value="">Välj din kommun …</option></select>
+  <button type="button" class="btn primary" id="start-tool" disabled>Starta verktyget →</button>
+  <p class="landing-note">Dina svar sparas endast i den här webbläsaren. Kommunvalet innebär ingen inloggning.</p>
+ </div>
+</section><section class="hero" id="app-hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell" id="app-shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.20 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261209-15"></script>
 <script src="survey-questions-2026.js?v=20261209-11"></script>
 <script src="word-export.js?v=20261208-1"></script>
@@ -144,6 +170,46 @@ state.version=3;
 if(!state.tab)state.tab='survey';
 if(!state.selectedArea)state.selectedArea=state.areas[0].id;
 state.actionArea='structural';
+
+/* SCB, län och kommuner i kodnummerordning 2026 (290 kommuner).
+   Listan ligger lokalt för att kommunvalet ska fungera utan nätverksanrop. */
+const MUNICIPALITIES=["Upplands Väsby","Vallentuna","Österåker","Värmdö","Järfälla","Ekerö","Huddinge","Botkyrka","Salem","Haninge","Tyresö","Upplands-Bro","Nykvarn","Täby","Danderyd","Sollentuna","Stockholm","Södertälje","Nacka","Sundbyberg","Solna","Lidingö","Vaxholm","Norrtälje","Sigtuna","Nynäshamn","Håbo","Älvkarleby","Knivsta","Heby","Tierp","Uppsala","Enköping","Östhammar","Vingåker","Gnesta","Nyköping","Oxelösund","Flen","Katrineholm","Eskilstuna","Strängnäs","Trosa","Ödeshög","Ydre","Kinda","Boxholm","Åtvidaberg","Finspång","Valdemarsvik","Linköping","Norrköping","Söderköping","Motala","Vadstena","Mjölby","Aneby","Gnosjö","Mullsjö","Habo","Gislaved","Vaggeryd","Jönköping","Nässjö","Värnamo","Sävsjö","Vetlanda","Eksjö","Tranås","Uppvidinge","Lessebo","Tingsryd","Alvesta","Älmhult","Markaryd","Växjö","Ljungby","Högsby","Torsås","Mörbylånga","Hultsfred","Mönsterås","Emmaboda","Kalmar","Nybro","Oskarshamn","Västervik","Vimmerby","Borgholm","Gotland","Olofström","Karlskrona","Ronneby","Karlshamn","Sölvesborg","Svalöv","Staffanstorp","Burlöv","Vellinge","Östra Göinge","Örkelljunga","Bjuv","Kävlinge","Lomma","Svedala","Skurup","Sjöbo","Hörby","Höör","Tomelilla","Bromölla","Osby","Perstorp","Klippan","Åstorp","Båstad","Malmö","Lund","Landskrona","Helsingborg","Höganäs","Eslöv","Ystad","Trelleborg","Kristianstad","Simrishamn","Ängelholm","Hässleholm","Hylte","Halmstad","Laholm","Falkenberg","Varberg","Kungsbacka","Härryda","Partille","Öckerö","Stenungsund","Tjörn","Orust","Sotenäs","Munkedal","Tanum","Dals-Ed","Färgelanda","Ale","Lerum","Vårgårda","Bollebygd","Grästorp","Essunga","Karlsborg","Gullspång","Tranemo","Bengtsfors","Mellerud","Lilla Edet","Mark","Svenljunga","Herrljunga","Vara","Götene","Tibro","Töreboda","Göteborg","Mölndal","Kungälv","Lysekil","Uddevalla","Strömstad","Vänersborg","Trollhättan","Alingsås","Borås","Ulricehamn","Åmål","Mariestad","Lidköping","Skara","Skövde","Hjo","Tidaholm","Falköping","Kil","Eda","Torsby","Storfors","Hammarö","Munkfors","Forshaga","Grums","Årjäng","Sunne","Karlstad","Kristinehamn","Filipstad","Hagfors","Arvika","Säffle","Lekeberg","Laxå","Hallsberg","Degerfors","Hällefors","Ljusnarsberg","Örebro","Kumla","Askersund","Karlskoga","Nora","Lindesberg","Skinnskatteberg","Surahammar","Kungsör","Hallstahammar","Norberg","Västerås","Sala","Fagersta","Köping","Arboga","Vansbro","Malung-Sälen","Gagnef","Leksand","Rättvik","Orsa","Älvdalen","Smedjebacken","Mora","Falun","Borlänge","Säter","Hedemora","Avesta","Ludvika","Ockelbo","Hofors","Ovanåker","Nordanstig","Ljusdal","Gävle","Sandviken","Söderhamn","Bollnäs","Hudiksvall","Ånge","Timrå","Härnösand","Sundsvall","Kramfors","Sollefteå","Örnsköldsvik","Ragunda","Bräcke","Krokom","Strömsund","Åre","Berg","Härjedalen","Östersund","Nordmaling","Bjurholm","Vindeln","Robertsfors","Norsjö","Malå","Storuman","Sorsele","Dorotea","Vännäs","Vilhelmina","Åsele","Umeå","Lycksele","Skellefteå","Arvidsjaur","Arjeplog","Jokkmokk","Överkalix","Kalix","Övertorneå","Pajala","Gällivare","Älvsbyn","Luleå","Piteå","Boden","Haparanda","Kiruna"];
+MUNICIPALITIES.sort((a,b)=>a.localeCompare(b,'sv'));
+let toolStarted=false;
+let municipalityPending='';
+function renderLanding(){
+ const select=document.getElementById('municipality-select');
+ const start=document.getElementById('start-tool');
+ select.replaceChildren(new Option('Välj din kommun …',''));
+ MUNICIPALITIES.forEach(name=>select.add(new Option(name+' kommun',name)));
+ // Gotland heter Region Gotland, men är kommun i SCB:s kommunlista.
+ [...select.options].find(option=>option.value==='Gotland').text='Region Gotland';
+ municipalityPending=MUNICIPALITIES.includes(state.municipality)?state.municipality:'';
+ select.value=municipalityPending;
+ start.disabled=!municipalityPending;
+ select.onchange=()=>{municipalityPending=select.value;start.disabled=!municipalityPending;};
+ start.onclick=()=>{
+  if(!MUNICIPALITIES.includes(municipalityPending))return;
+  if(state.municipality&&state.municipality!==municipalityPending&&Object.keys(state.answers).length){
+   if(!confirm('Du har sparade svar för '+state.municipality+'. Om du byter kommun rensas de tidigare svaren i den här webbläsaren. Exportera vid behov en säkerhetskopia först. Vill du fortsätta?'))return;
+   state.answers={};
+   state.selectedArea=state.areas[0].id;
+  }
+  state.municipality=municipalityPending;
+  state.tab='survey';
+  state.editId=null;
+  save();
+  toolStarted=true;
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+ };
+}
+function returnToLanding(){
+ toolStarted=false;
+ render();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function save(){try{writePersistedState(state);}catch(e){notify('Lagring misslyckades. Exportera en JSON-fil som säkerhetskopia.');}}
 function notify(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.style.display='none',3500);}
 function el(t,cls,text){const e=document.createElement(t);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -155,7 +221,13 @@ function normalizedScore(q){return hasScore(q)?4*state.answers[q.id]/q.maxScore:
 function allStats(){const qs=questions(),rated=qs.filter(hasScore);return {total:qs.length,answered:qs.filter(q=>state.answers[q.id]!==undefined).length,rated:rated.length,avg:rated.length?rated.reduce((s,q)=>s+normalizedScore(q),0)/rated.length:null};}
 function stats(a){const rated=a.questions.filter(hasScore);return {answered:a.questions.filter(q=>state.answers[q.id]!==undefined).length,total:a.questions.length,rated:rated.length,avg:rated.length?rated.reduce((s,q)=>s+normalizedScore(q),0)/rated.length:null};}
 function metrics(){const root=document.getElementById('metrics');if(!root)return;root.replaceChildren();const st=allStats();[['Områden',state.areas.length],['Besvarade frågor',st.answered+' / '+st.total],['Genomsnittlig aktivitetsnivå',st.avg===null?'—':st.avg.toFixed(2)+' / 4']].forEach(([label,v])=>{const m=el('div','metric');m.append(el('b','',String(v)),el('span','',label));root.append(m);});}
-function render(){metrics();
+function render(){
+ document.getElementById('landing').hidden=toolStarted;
+ document.getElementById('app-nav').hidden=!toolStarted;
+ document.getElementById('app-hero').hidden=!toolStarted;
+ document.getElementById('app-shell').hidden=!toolStarted;
+ if(!toolStarted){renderLanding();return;}
+ metrics();
 const actionsView=state.tab==='actions';
 document.getElementById('hero-kicker').textContent=actionsView?'Åtgärdsförslag':state.tab==='results'?'Resultat':'Självskattning';
 document.getElementById('hero-title').textContent=actionsView?'Välj åtgärder för biologisk mångfald':'Vad gör kommunen idag för att främja biologisk mångfald?';
@@ -602,10 +674,10 @@ function renderManage(main){
   backup.append(btn('Ladda ner äldre lokala redigeringar',()=>download('biologisk-mangfald-tidigare-lokala-redigeringar.json',JSON.stringify(legacy,null,2),'application/json;charset=utf-8')));
   p.append(el('p','small muted','En äldre lokal redigeringskopia finns kvar som säkerhetskopia, men den påverkar inte det publicerade innehållet.'),backup);
  }
- const lbl=el('label','small','Kommun / projekt (frivilligt)');
- const input=el('input');input.value=state.municipality||'';input.placeholder='Exempelvis Kungsbacka kommun';input.style.cssText='display:block;width:100%;max-width:420px;border:1px solid #c9d7c9;padding:11px;border-radius:7px;margin:8px 0 12px';
- input.oninput=()=>{state.municipality=input.value;save();};
- p.append(lbl,input);main.append(p);
+ const municipalityInfo=el('div','municipality-info');
+ municipalityInfo.append(el('strong','',state.municipality?state.municipality+' kommun':'Ingen kommun vald'));
+ municipalityInfo.append(btn('Byt kommun',returnToLanding));
+ p.append(municipalityInfo);main.append(p);
  const d=el('section','panel');d.append(el('h2','','Hantera lokala svar'));
  d.append(el('p','small muted','Detta påverkar inte publicerade frågor och åtgärder.'));
  d.append(btn('Rensa alla svar',()=>{if(confirm('Rensa alla poängsatta svar i denna webbläsare?')){state.answers={};save();render();notify('Svaren har rensats.');}},'danger'));
