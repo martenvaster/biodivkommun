@@ -105,14 +105,6 @@ window.BIODIV_ACTIONS = [
     "sourceNumber": "16"
   },
   {
-    "id": "st-all-14",
-    "scope": "structural",
-    "area": "all",
-    "title": "Varaktiga former för samverkan med föreningar och företag",
-    "description": "Etablera ett arbetssätt för kommunikation och samarbete med ideella föreningar och näringsliv",
-    "sourceNumber": "16"
-  },
-  {
     "id": "th-knowledge-01",
     "scope": "thematic",
     "area": "knowledge",
