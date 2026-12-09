@@ -147,8 +147,8 @@ window.BIODIV_QUESTION_CATALOG = [
     "questions": [
       {
         "id": "g1",
-        "title": "Skötseln av grönytor, bryn och träd anpassas för biologisk mångfald",
-        "detail": "Exempelvis senare slåtter med bortförsel, varierad klippning och naturvårdande trädskötsel.",
+        "title": "Skötseln av grönytor anpassas för att gynna biologisk mångfald",
+        "detail": "Skötselåtgärder är anpassade efter naturtyp och säsong för att främja biologisk mångfald.",
         "scale": "Systematiskt – inte alls",
         "maxScore": 4
       },
