@@ -181,7 +181,7 @@ window.BIODIV_ACTIONS = [
     "scope": "thematic",
     "area": "planning",
     "title": "Ekologiska funktioner i uppdragsbeställning",
-    "description": "Låt bevarande och utvecklande av ekologiska funktioner vara ett uttalat syfte med detaljplanen. Tydliggör detta i samband med att den formella uppdragsbeställningen ges.",
+    "description": "Låt bevarande och utvecklande av ekologiska funktioner vara ett uttalat syfte med detaljplaner när det är relevant. Tydliggör detta i samband med att den formella uppdragsbeställningen ges.",
     "sourceNumber": null
   },
   {
