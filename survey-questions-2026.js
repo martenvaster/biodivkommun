@@ -70,7 +70,7 @@ window.BIODIV_QUESTION_CATALOG = [
       },
       {
         "id": "p5",
-        "title": "Det finns en kommunövergripande plan som pekar ut lämplig mark för naturbaserade lösningar med mervärde för biologisk mångfald som stöd för detaljplanering.",
+        "title": "Det finns en kommunövergripande plan som pekar ut lämplig mark för naturbaserade lösningar med mervärde för biologisk mångfald, som stöd för detaljplanering.",
         "detail": "Exempelvis öppna dagvattenlösningar, våtmarker eller grönytor med flera funktioner.",
         "scale": "Stämmer helt och hållet – Stämmer inte alls",
         "maxScore": 4
