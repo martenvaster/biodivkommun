@@ -36,8 +36,8 @@
 /* Resultatsammanfattning: tre jämnstora boxar på en rad. */
 .result-summary{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
 .result-summary>.metric{height:100%;min-width:0;box-sizing:border-box}
-.result-summary-action{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:inherit;font-weight:750;font-size:16px;line-height:1.45;color:#FFFFFF;background:var(--sekom-blue);border:1px solid var(--sekom-blue);border-radius:13px;padding:17px 21px;box-shadow:none}
-.result-summary-action:hover{background:var(--sekom-blue-dark);border-color:var(--sekom-blue-dark)}
+.result-summary-action{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:inherit;font-weight:750;font-size:16px;line-height:1.45;color:#FFFFFF;background:var(--forest);border:1px solid var(--forest);border-radius:13px;padding:17px 21px;box-shadow:none}
+.result-summary-action:hover{background:var(--forest-deep);border-color:var(--forest-deep)}
 .result-summary-action:focus-visible{outline:3px solid var(--sekom-yellow);outline-offset:3px}
 @media(max-width:590px){.result-summary{grid-template-columns:1fr}.result-summary-action{min-height:75px}}
 /* Simulerad jämförelse – tre tydligt åtskilda serier, inga verkliga kommunvärden. */
@@ -166,7 +166,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <button type="button" class="btn primary" id="start-tool" disabled>Starta verktyget →</button>
   <p class="landing-note">Dina svar sparas endast i den här webbläsaren. Kommunvalet innebär ingen inloggning.</p>
  </div>
-</section><section class="hero" id="app-hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Hur mycket arbetar kommunen med biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden. Om du behöver hjälp av en kollega för att besvara en fråga kan du enkelt kopiera frågan och svarsskalan till urklipp genom att klicka på knappen ”Kopiera fråga och skala”.</p></section><div class="shell" id="app-shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.43 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+</section><section class="hero" id="app-hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Hur mycket arbetar kommunen med biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden. Om du behöver hjälp av en kollega för att besvara en fråga kan du enkelt kopiera frågan och svarsskalan till urklipp genom att klicka på knappen ”Kopiera fråga och skala”.</p></section><div class="shell" id="app-shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.44 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261209-34"></script>
 <script src="survey-questions-2026.js?v=20261209-26"></script>
 <script src="word-export.js?v=20261208-1"></script>
