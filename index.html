@@ -32,6 +32,71 @@
  .result-area-name{font-size:14px}
  .result-row .score{font-size:14px;min-width:95px}
 }
+
+/* SEKOM-harmoniserande palett – visuellt tema v5.18.
+   Färgerna är en föreslagen tolkning, inte SEKOM:s officiella profilfärger. */
+:root{
+ --forest:#236B43;
+ --forest-deep:#174E33;
+ --leaf:#72A85B;
+ --lime:#D5E6A6;
+ --sage:#EAF3E5;
+ --cream:#F7F5EE;
+ --ochre:#D9A653;
+ --ink:#243B2B;
+ --border:#DDE8D9;
+ color:var(--ink);
+ background:var(--cream);
+}
+body{background:var(--cream)}
+header{background:var(--forest-deep);border-bottom:4px solid var(--leaf)}
+header .brand small{color:var(--lime)}
+.nav button{border-color:#95B49D}
+.nav button:hover{background:#FFFFFF17}
+.nav button.selected{background:var(--lime);border-color:var(--lime);color:var(--forest-deep)}
+.hero{background:linear-gradient(112deg,var(--cream) 0%,#F2F6E8 66%,var(--sage) 100%);border-bottom:1px solid var(--border);margin-bottom:20px}
+.hero .eyebrow,.eyebrow{color:var(--forest)}
+.hero h1{color:var(--forest-deep)}
+.hero p{color:#4C6653}
+.side,.panel,.metric,.q{border-color:var(--border);box-shadow:0 2px 8px #31583A08}
+.side h2{color:#527355}
+.panel h2,.q h3{color:var(--ink)}
+.metric{background:linear-gradient(135deg,#FFFFFF 30%,#F4F9ED 100%)}
+.metric b{color:var(--forest)}
+.area-btn{color:var(--ink)}
+.area-btn:hover{background:#F2F7ED}
+.area-btn.active{background:var(--sage);box-shadow:inset 3px 0 var(--leaf)}
+.area-btn.active .area-num{background:var(--forest);color:#FFFFFF}
+.area-num{background:#E4EEDB;color:var(--forest-deep)}
+.q-index{color:var(--forest)}
+.btn{border-color:#B8D0BA;color:var(--forest-deep)}
+.btn:hover{background:var(--sage)}
+.btn.primary{background:var(--forest);border-color:var(--forest);color:#FFFFFF}
+.btn.primary:hover{background:var(--forest-deep);border-color:var(--forest-deep)}
+.result-action,.result-action:hover{border-color:var(--forest)!important}
+.result-action{background:var(--forest)!important}
+.result-action:hover{background:var(--forest-deep)!important}
+.barbg,.compare-track{background:var(--sage)}
+.bar,.compare-bar.own{background:var(--leaf)}
+.score{color:var(--forest-deep)}
+.tag,.pill{background:var(--sage);color:var(--forest-deep)}
+.scale-choice{background:#FBFCF8;border-color:#CEDDCD}
+.scale-choice:hover{border-color:var(--leaf);background:#F5F9EE}
+.scale-choice:has(input:checked){background:var(--lime);border-color:var(--forest);box-shadow:0 0 0 1px var(--forest)}
+.scale-choice input,.unknown-choice input,.action-select input,.option input{accent-color:var(--forest)}
+.option:has(input:checked){background:var(--lime);border-color:var(--leaf)}
+.actions-menu button{border-color:#BBD1B6;color:var(--forest-deep)}
+.actions-menu button:hover{background:var(--sage)}
+.actions-menu button.active-area,.actions-menu .active-area{background:var(--lime);border-color:var(--leaf);color:var(--forest-deep)}
+.notice,.benchmark-empty,.empty{background:var(--sage);border-color:var(--border);color:var(--ink)}
+.github-edit-form,.editform{background:#F4F9EF;border-color:var(--border)}
+.action-card .action-select{border-top-color:var(--border)}
+.divider{background:var(--border)}
+.footer{color:#5C735E}
+#toast{background:var(--forest-deep)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+@media print{body,:root{background:#FFFFFF}.hero{background:#FFFFFF}.panel,.q{box-shadow:none}}
+
 </style>
 <style>
 .action-group{border:1px solid var(--border,#dce4df);border-radius:14px;margin:0 0 18px;overflow:hidden}
@@ -44,7 +109,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.17 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.18 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261209-15"></script>
 <script src="survey-questions-2026.js?v=20261209-11"></script>
 <script src="word-export.js?v=20261208-1"></script>
