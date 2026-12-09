@@ -32,6 +32,13 @@ window.BIODIV_QUESTION_CATALOG = [
         "detail": "Exempelvis grönstrukturkartläggningar, ekosystemtjänstanalyser eller trädtäckningsanalyser.",
         "scale": "Helt och hållet – inte alls",
         "maxScore": 4
+      },
+      {
+        "id": "k5",
+        "title": "Det sker regelbundna utbildningsinsatser med fokus på biologisk mångfald för medarbetare inom olika verksamheter.",
+        "detail": "",
+        "scale": "Stämmer helt och hållet – Stämmer inte",
+        "maxScore": 4
       }
     ]
   },
