@@ -188,7 +188,7 @@ window.BIODIV_ACTIONS = [
     "id": "th-land-01",
     "scope": "thematic",
     "area": "land",
-    "title": "Krav på biologisk mångfald som kriterium vid markanvisning",
+    "title": "Biologisk mångfald som kriterium vid markanvisning",
     "description": "Besluta att biologisk mångfald alltid ska vara ett kriterium som vägs in vid utvärdering av bidrag i en markanvisningstävling.",
     "sourceNumber": null
   },
