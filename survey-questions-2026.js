@@ -246,7 +246,7 @@ window.BIODIV_QUESTION_CATALOG = [
       {
         "id": "c5",
         "title": "Kommunen erbjuder formell rådgivning till privatpersoner, föreningar och företag som vill gynna biologisk mångfald på sin mark.",
-        "detail": "",
+        "detail": "Exempelvis våtmarker, vattendragsåtgärder eller naturvårdande skötsel på annan mark. Utöver att administrera LONA-/LOVA-ansökningar.",
         "scale": "Stämmer helt och hållet – Stämmer inte",
         "maxScore": 4
       }
