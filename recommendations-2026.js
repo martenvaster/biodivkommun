@@ -69,7 +69,7 @@ window.BIODIV_ACTIONS = [
     "scope": "structural",
     "area": "all",
     "title": "Naturdata i ordinarie verksamhetssystem",
-    "description": "Gör naturunderlag tillgängliga och användbara i planering, projektering, ärendehantering och drift.",
+    "description": "Gör naturunderlag tillgängliga och användbara inom olika verksamheters processer, t.ex. fysisk planering, projektering, drift, tillståndshandläggning. Det kan både handla om geografiska data och olika typer av rapporter och utredningar.",
     "sourceNumber": "10"
   },
   {
