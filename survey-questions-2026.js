@@ -15,7 +15,7 @@ window.BIODIV_QUESTION_CATALOG = [
       {
         "id": "k2",
         "title": "Kommunen har tillgång till översiktliga analyser av ekologiska spridningssamband på de skalor och för alla artgrupper och/eller naturtyper som bedöms vara relevanta.",
-        "detail": "Exempelvis habitatnätverk, spridningsstråk, barriärer och samband för relevanta naturtyper eller arter. Utredningar och analyser som måste tas fram för att komma vidare specifika ärenden (t.ex. en detaljplaneprocess ska inte räknas)",
+        "detail": "Exempelvis habitatnätverk, spridningsstråk, barriärer och samband för relevanta naturtyper eller arter. Utredningar och analyser inom specifika ärenden (t.ex. en detaljplan ska inte räknas)",
         "scale": "Helt och hållet – inte alls",
         "maxScore": 4
       },
