@@ -93,7 +93,7 @@ window.BIODIV_ACTIONS = [
     "scope": "structural",
     "area": "all",
     "title": "Systematisk kompetensförsörjning",
-    "description": "Gör en plan för rollanpassad, återkommande utbildning.",
+    "description": "Gör en plan för rollanpassad, återkommande utbildning till kommunens verksamheter",
     "sourceNumber": "15"
   },
   {
