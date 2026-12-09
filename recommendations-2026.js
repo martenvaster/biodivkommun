@@ -277,7 +277,7 @@ window.BIODIV_ACTIONS = [
     "scope": "thematic",
     "area": "parks",
     "title": "Utveckla en större variation av livsmiljöer",
-    "description": "Skapa eller utveckla bryn, lundmiljöer, sandmiljöer och ytor där vegetationen får utvecklas genom naturlig succession.",
+    "description": "Bygg upp kompetens, metodstöd och systemstöd för att skapa eller utveckla bryn, ruderatmiljöer, sandmiljöer och andra typer av miljöer som bidrar med variation.",
     "sourceNumber": null
   },
   {
