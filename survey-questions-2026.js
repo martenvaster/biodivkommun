@@ -231,8 +231,8 @@ window.BIODIV_QUESTION_CATALOG = [
       },
       {
         "id": "c3",
-        "title": "Kommunen stödjer föreningar, företag eller andra organisationer att genomföra naturvårdsprojekt.",
-        "detail": "Exempelvis samarbete med naturvårdsföreningar, skolor, fiskeföreningar eller företag.",
+        "title": "Kommunen medfinansierar naturvårdsprojekt.",
+        "detail": "Exempelvis ekonomiskt stöd till projekt som drivs av föreningar. Medfinansiering genom arbetstid ska inte räknas med.",
         "scale": "Ofta – aldrig",
         "maxScore": 4
       },
