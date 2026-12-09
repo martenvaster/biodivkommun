@@ -243,7 +243,7 @@ function renderSidebar(sb){sb.append(el('h2','','Verksamhetsområden'));const li
 function renderSurvey(main){let a=area(),n=state.areas.indexOf(a),p=el('section','panel');const head=el('div','panel-head'),h=el('div');h.append(el('div','eyebrow','Område '+(n+1)+' av '+state.areas.length),el('h2','',a.name),el('p','muted small',a.intro));head.append(h,el('span','tag',stats(a).answered+' av '+a.questions.length+' besvarade'));p.append(head);main.append(p);const quick=el('div','tools');quick.style.margin='0 0 16px';quick.append(btn('Slumpa fram testresultat',generateTestAnswers));main.append(quick);const list=el('div','questions');a.questions.forEach((q,i)=>list.append(renderQuestion(q,i,a)));main.append(list);const end=el('section','panel');end.style.marginTop='20px';const actions=el('div','tools');actions.append(btn('Se tematiska åtgärder',()=>showActions(a.id)));if(n<state.areas.length-1)actions.append(btn('Nästa område →',()=>{state.selectedArea=state.areas[n+1].id;save();render();window.scrollTo({top:0,behavior:'smooth'});}));else actions.append(btn('Visa resultat →',()=>{state.tab='results';render();window.scrollTo({top:0,behavior:'smooth'});}));end.append(actions);main.append(end);}
 function questionClipboardText(q,index,a){
  const number=(state.areas.indexOf(a)+1)+'.'+(index+1);
- const labels=q.scale.split(/\\s*[–-]\\s*/);
+ const labels=q.scale.split(/\s*[–-]\s*/);
  const highest=labels[0]||'Helt och hållet';
  const lowest=labels[1]||'Inte alls';
  const capitalize=value=>value?value.charAt(0).toLocaleUpperCase('sv-SE')+value.slice(1):value;
@@ -251,7 +251,7 @@ function questionClipboardText(q,index,a){
   const label=score===0?capitalize(lowest):score===q.maxScore?capitalize(highest):'';
   return score+(label?' – '+label:'');
  });
- return [number+'. '+q.title,q.detail||'', 'Svarsskala:',...options,'Vet ej / Ej relevant'].filter(Boolean).join('\\n');
+ return [number+'. '+q.title,q.detail||'', 'Svarsskala:',...options,'Vet ej / Ej relevant'].filter(Boolean).join('\n');
 }
 async function copyQuestionToClipboard(q,index,a){
  const content=questionClipboardText(q,index,a);
