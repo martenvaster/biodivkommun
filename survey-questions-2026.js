@@ -100,8 +100,8 @@ window.BIODIV_QUESTION_CATALOG = [
         "id": "l5",
         "title": "Det finns riktlinjer om att tillämpa skadelindringhierarkin i exploateringen.",
         "detail": "",
-        "scale": "Ja – Nej",
-        "maxScore": 1
+        "scale": "Stämmer helt och hållet – Stämmer inte alls",
+        "maxScore": 4
       }
     ]
   },
