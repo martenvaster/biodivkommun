@@ -159,7 +159,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   <button type="button" class="btn primary" id="start-tool" disabled>Starta verktyget →</button>
   <p class="landing-note">Dina svar sparas endast i den här webbläsaren. Kommunvalet innebär ingen inloggning.</p>
  </div>
-</section><section class="hero" id="app-hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Hur mycket arbetar kommunen med biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden. Om du behöver hjälp av en kollega för att besvara en fråga kan du enkelt kopiera frågan och svarsskalan till urklipp genom att klicka på knappen ”Kopiera fråga och skala”.</p></section><div class="shell" id="app-shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.41 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+</section><section class="hero" id="app-hero"><div class="eyebrow" id="hero-kicker">Självskattning</div><h1 id="hero-title">Hur mycket arbetar kommunen med biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sex verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden. Om du behöver hjälp av en kollega för att besvara en fråga kan du enkelt kopiera frågan och svarsskalan till urklipp genom att klicka på knappen ”Kopiera fråga och skala”.</p></section><div class="shell" id="app-shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.42 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261209-34"></script>
 <script src="survey-questions-2026.js?v=20261209-26"></script>
 <script src="word-export.js?v=20261208-1"></script>
@@ -522,11 +522,14 @@ function renderResults(main){
  shortcut.append(btn('Visa övergripande åtgärdsförslag →',()=>showActions('structural'),'primary'));
  results.append(shortcut);
  const chart=el('div','result-rows');
- [...state.areas].sort((a,b)=>(stats(a).avg??Infinity)-(stats(b).avg??Infinity)).forEach((a,i)=>{
+ const rankedAreas=[...state.areas].sort((a,b)=>(stats(a).avg??Infinity)-(stats(b).avg??Infinity));
+ rankedAreas.forEach((a,i)=>{
   const st=stats(a),r=el('div','result-row'),name=el('span','result-area-name',(i+1)+'. '+a.name),bg=el('div','barbg'),bar=el('div','bar');
   bar.style.width=st.avg===null?'0%':(100*st.avg/4)+'%';
-  // Resultatets nyans går från rött (0) via gult (2) till grönt (4).
-  if(st.avg!==null){const hue=Math.round(120*st.avg/4);bar.style.backgroundColor='hsl('+hue+', 68%, 42%)';}bg.append(bar);
+  // Färgen styrs av placeringen i rangordningen, inte av poängen.
+  const hue=Math.round(120*i/Math.max(1,rankedAreas.length-1));
+  bar.style.backgroundColor='hsl('+hue+', 68%, 42%)';
+  bg.append(bar);
   const act=btn('Visa åtgärdsförslag →',()=>showActions(a.id),'primary result-action');
   r.append(name,bg,el('span','score',formatAverage(st.avg)),act);chart.append(r);
  });
