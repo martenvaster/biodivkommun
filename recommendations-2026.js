@@ -343,5 +343,13 @@ window.BIODIV_ACTIONS = [
     "title": "Besluta om kontinuitetsskogsbruk",
     "description": "Besluta om att kommunens skogsbruk ska ske med metoder som bibehåller trädkontinuitet och som ger en variation i trädslag och åldersstruktur.",
     "sourceNumber": null
+  },
+  {
+    "id": "th-partners-01",
+    "scope": "thematic",
+    "area": "partners",
+    "title": "Aktivt uppsökande samarbete med föreningar och företag",
+    "description": "Kommunen söker aktivt upp föreningar och/eller företag för att få dem att arbeta med biologisk mångfald, exempelvis vägsamfälligheter och golfklubbar.",
+    "sourceNumber": null
   }
 ];
