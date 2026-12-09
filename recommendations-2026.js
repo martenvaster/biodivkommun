@@ -165,7 +165,7 @@ window.BIODIV_ACTIONS = [
     "scope": "thematic",
     "area": "planning",
     "title": "Kommunicera om biologisk mångfald i planprocessen",
-    "description": "Ta fram en checklista eller motsvarande för att upptäcka och diskutera med exploatör hur plananpassningar till naturvärden kan göras och hur naturvärden kan stärkas i genomförandet av detaljplanen.",
+    "description": "Ta fram en checklista eller motsvarande för att tillsammans med exploatör diskutera hur plananpassningar till naturvärden kan göras och hur naturvärden kan stärkas i genomförandet av detaljplanen. Utse en person/funktion som har ansvaret för dialogen.",
     "sourceNumber": null
   },
   {
