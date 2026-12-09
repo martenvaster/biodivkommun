@@ -223,13 +223,6 @@ window.BIODIV_QUESTION_CATALOG = [
     "intro": "Hur arbetar kommunen med att genomföra insatser för biologisk mångfald tillsammans med andra?",
     "questions": [
       {
-        "id": "c1",
-        "title": "Kommunen stödjer privata markägare att genomföra naturvårdsprojekt",
-        "detail": "Exempelvis våtmarker, vattendragsåtgärder eller naturvårdande skötsel på annan mark. Utöver att administrera LONA-/LOVA-ansökningar.",
-        "scale": "Ofta – aldrig",
-        "maxScore": 4
-      },
-      {
         "id": "c3",
         "title": "Kommunen medfinansierar naturvårdsprojekt.",
         "detail": "Exempelvis ekonomiskt stöd till projekt som drivs av föreningar. Medfinansiering genom arbetstid ska inte räknas med.",
