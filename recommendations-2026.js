@@ -213,7 +213,7 @@ window.BIODIV_ACTIONS = [
     "scope": "thematic",
     "area": "land",
     "title": "Beställarstöd för biologisk mångfald i bygg- och anläggningsprojektering",
-    "description": "Ta fram stödmaterial som hjälper projekteringen att främja biologisk mångfald, t.ex:\nHur kan olika typer av massor användas för att t.ex. skapa sandblottor eller torrängar.\nHur kan exempelvis död ved, högstubbar eller andra habitatstrukturer bevaras eller skapas?\nFörteckning över växtarter och växtkombinationer som passar till olika typer av platser och bidrar till biologisk mångfald.\nHur kan risker kopplade till invasiva arter minimeras?",
+    "description": "Ta fram stödmaterial underlättar främjande av biologisk mångfald i projektering, t.ex:\n- Hur kan olika typer av massor användas för att t.ex. skapa sandblottor eller torrängar.\n- Hur kan exempelvis död ved, högstubbar eller andra habitatstrukturer bevaras eller skapas?\n- Förteckning över växtarter och växtkombinationer som passar till olika typer av platser och bidrar till biologisk mångfald..\n- Hur kan risker för spridning av invasiva arter minimeras?",
     "sourceNumber": null
   },
   {
