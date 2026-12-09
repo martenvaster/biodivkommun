@@ -343,5 +343,29 @@ window.BIODIV_ACTIONS = [
     "title": "Besluta om kontinuitetsskogsbruk",
     "description": "Besluta om att kommunens skogsbruk ska ske med metoder som bibehåller trädkontinuitet och som ger en variation i trädslag och åldersstruktur.",
     "sourceNumber": null
+  },
+  {
+    "id": "th-partners-01",
+    "scope": "thematic",
+    "area": "partners",
+    "title": "Prioritera och planera",
+    "description": "Gör en prioritering av vilka arter/naturtyper som är mest relevanta för kommunen att samarbeta om. Identifiera vilka aktörer som kan vara lämpliga samarbetsparter. Beskriv vad ni vill få ut av samarbetet och hur ett samarbete skulle kunna se ut.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-partners-02",
+    "scope": "thematic",
+    "area": "partners",
+    "title": "Utse kontaktperson och ansvar",
+    "description": "Bestäm vem ska vara första ingången vid förfrågningar om samarbeten och projekt och vem som tar beslut om att starta upp samarbetet.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-partners-03",
+    "scope": "thematic",
+    "area": "partners",
+    "title": "Sammanställ en projektkatalog",
+    "description": "Gör en lista med projektuppslag, gärna med synergier mellan biologisk mångfald och andra nyttor, och identifiera möjliga interna och externa finansiärer och projektägare.",
+    "sourceNumber": null
   }
 ];
