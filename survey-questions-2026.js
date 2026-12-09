@@ -8,7 +8,7 @@ window.BIODIV_QUESTION_CATALOG = [
       {
         "id": "k1",
         "title": "Det finns naturvärdesinventeringar på översiktlig nivå för alla områden i kommunen där det finns ett betydande påverkanstryck",
-        "detail": "För att svara 4 ska minst 25 % av kommunen vara undersökt och de inventerade ytorna ska vara fältbesökta.",
+        "detail": "För att högsta poäng ska minst 25 % av kommunen vara undersökt och de inventerade ytorna ska vara fältbesökta.",
         "scale": "Helt och hållet – inte alls",
         "maxScore": 4
       },
