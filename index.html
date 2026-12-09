@@ -44,7 +44,7 @@
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><small>Kartläggning · Prototyp 2.1</small>Biologisk mångfald i kommunen</div><nav class="nav" aria-label="Huvudnavigation"><button data-tab="survey" class="selected">Kartläggning</button><button data-tab="results">Resultat</button><button data-tab="manage">Hantera frågor & data</button></nav></div></header>
-<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.6 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
+<div class="wrap"><section class="hero"><div class="eyebrow" id="hero-kicker">Kartläggning</div><h1 id="hero-title">Vad gör kommunen idag för att främja biologisk mångfald?</h1><p id="hero-desc">Utvärdera hur din kommun arbetar med olika aktiviteter inom sju verksamhetsområden för att identifiera kommunens prioriterade utvecklingsområden.</p></section><div class="shell"><aside class="side" id="sidebar"></aside><main class="main" id="main"></main></div><div class="footer">Version 5.7 (2026-12-09) · Frågor och åtgärder från GitHub · Svar och åtgärdsurval sparas lokalt</div></div><div id="toast" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" class="file-input">
 <script src="recommendations-2026.js?v=20261209-3"></script>
 <script src="survey-questions-2026.js?v=20261209-1"></script>
 <script src="word-export.js?v=20261208-1"></script>
@@ -315,6 +315,84 @@ function showActions(areaId){
 function getActions(aid){
  return baseActions.filter(x=>aid==='structural'?x.scope==='structural':x.scope==='thematic'&&x.area===aid);
 }
+/* Edit an existing published action using the same scoped GitHub token workflow as questions. */
+async function publishActionToGithub(id,title,description,token){
+ const api='https://api.github.com/repos/martenvaster/biodivkommun/contents/recommendations-2026.js';
+ const headers={
+  'Accept':'application/vnd.github+json',
+  'Authorization':'Bearer '+token,
+  'X-GitHub-Api-Version':'2022-11-28'
+ };
+ const current=await fetch(api+'?ref=main',{headers,cache:'no-store'});
+ if(!current.ok)throw Error('Kunde inte hämta åtgärdsfilen från GitHub (HTTP '+current.status+'). Kontrollera token och skrivbehörighet.');
+ const file=await current.json();
+ if(!file.sha||typeof file.content!=='string')throw Error('GitHub svarade utan filinnehåll eller versions-ID.');
+ const binary=atob(file.content.replace(/\s/g,''));
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ const content=new TextDecoder().decode(bytes);
+ const prefix='window.BIODIV_ACTIONS = ';
+ const p=content.indexOf(prefix);
+ if(p<0)throw Error('Kunde inte identifiera åtgärdsbanken i GitHub.');
+ const jsonStart=p+prefix.length, jsonEnd=content.lastIndexOf(';');
+ if(jsonEnd<=jsonStart)throw Error('Åtgärdsfilen har ett oväntat format.');
+ const actionList=JSON.parse(content.slice(jsonStart,jsonEnd));
+ if(!Array.isArray(actionList))throw Error('Åtgärdsfilen innehåller ingen lista.');
+ const incoming=actionList.find(a=>a.id===id);
+ const previous=baseActions.find(a=>a.id===id);
+ if(!incoming||!previous)throw Error('Åtgärden finns inte längre på samma plats i GitHub. Ladda om sidan.');
+ if(incoming.title!==previous.title||incoming.description!==previous.description||
+    incoming.scope!==previous.scope||incoming.area!==previous.area)
+  throw Error('Åtgärden har ändrats eller flyttats sedan sidan laddades. Ladda om sidan innan du sparar.');
+ incoming.title=title.trim();
+ incoming.description=description.trim();
+ const output=content.slice(0,jsonStart)+JSON.stringify(actionList,null,2)+content.slice(jsonEnd);
+ const utf8=new TextEncoder().encode(output);
+ let encoded='';
+ for(let i=0;i<utf8.length;i+=0x8000)encoded+=String.fromCharCode(...utf8.subarray(i,i+0x8000));
+ const saved=await fetch(api,{
+  method:'PUT',
+  headers:{...headers,'Content-Type':'application/json'},
+  body:JSON.stringify({message:'Uppdatera åtgärd '+id+' via webbplatsen',content:btoa(encoded),sha:file.sha,branch:'main'})
+ });
+ if(!saved.ok){
+  const error=await saved.json().catch(()=>({}));
+  if(saved.status===409||saved.status===422)throw Error('Versionskonflikt i GitHub. Ladda om sidan och försök igen.');
+  throw Error('Kunde inte spara till GitHub (HTTP '+saved.status+'): '+(error.message||'Kontrollera din token och dess behörigheter.'));
+ }
+ return {title:incoming.title,description:incoming.description};
+}
+function githubActionEditor(act){
+ const form=el('div','github-edit-form');
+ form.append(el('h3','','Redigera åtgärden och publicera i GitHub'));
+ form.append(el('p','tiny','Redigeringen publiceras till main i martenvaster/biodivkommun. Samma GitHub-token som används för frågor fungerar om den har Contents: Read and write. Token används bara vid sparandet och lagras inte.'));
+ const titleInput=el('input');titleInput.value=act.title;
+ const descInput=el('textarea');descInput.value=act.description||'';descInput.rows=6;
+ const tokenInput=el('input');tokenInput.type='password';tokenInput.autocomplete='off';tokenInput.spellcheck=false;tokenInput.placeholder='GitHub fine-grained token';
+ const labeled=(name,input)=>{form.append(el('label','',name),input);};
+ labeled('Åtgärdens rubrik',titleInput);
+ labeled('Beskrivning / vad åtgärden innebär',descInput);
+ labeled('GitHub-åtkomsttoken',tokenInput);
+ form.append(el('p','tiny','Åtgärdens ID och tematiska indelning ändras inte. Ändringar kan ta en stund att synas för alla medan GitHub Pages publicerar om webbplatsen.'));
+ const status=el('p','edit-status','');status.setAttribute('role','status');
+ const buttons=el('div','tools');
+ const saveButton=btn('Spara i GitHub',async()=>{
+  const title=titleInput.value.trim(),description=descInput.value.trim(),token=tokenInput.value.trim();
+  if(!title||!description||!token){status.className='edit-status error';status.textContent='Ange rubrik, beskrivning och GitHub-token.';return;}
+  if(!confirm('Publicera ändringarna i åtgärden "'+act.title+'" till GitHub?'))return;
+  saveButton.disabled=true;status.className='edit-status';status.textContent='Sparar till GitHub…';
+  try{
+   const updated=await publishActionToGithub(act.id,title,description,token);
+   Object.assign(act,updated);
+   state.editId=null;render();
+   notify('Åtgärden sparades i GitHub. Den blir synlig för alla när sidan publicerats.');
+  }catch(err){
+   status.className='edit-status error';status.textContent=err.message;
+  }finally{tokenInput.value='';saveButton.disabled=false;}
+ },'primary');
+ buttons.append(saveButton,btn('Avbryt',()=>{state.editId=null;render();}));
+ form.append(buttons,status);
+ return form;
+}
 function renderActions(main){
  const key=state.actionArea||'structural';
  const a=state.areas.find(x=>x.id===key);
@@ -345,6 +423,12 @@ function renderActions(main){
    const desc=el('p','action-description',act.description);desc.style.whiteSpace='pre-line';content.append(desc);
   }
   content.append(select);
+  const editButtons=el('div','tools');editButtons.style.marginTop='12px';
+  editButtons.append(btn(state.editId===act.id?'Stäng redigering':'Redigera åtgärden i GitHub',()=>{
+   state.editId=state.editId===act.id?null:act.id;render();
+  }));
+  content.append(editButtons);
+  if(state.editId===act.id)content.append(githubActionEditor(act));
   top.append(el('span','q-index',String(i+1)),content);
   card.append(top);main.append(card);
  });
