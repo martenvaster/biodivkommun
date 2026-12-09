@@ -293,7 +293,7 @@ window.BIODIV_ACTIONS = [
     "scope": "thematic",
     "area": "parks",
     "title": "Utveckla trädmiljöer med höga naturvärden",
-    "description": "Bevara veteranträd och använd, där det är lämpligt, veteranisering för att skapa strukturer som annars utvecklas i gamla träd.",
+    "description": "Identifiera veteranträd, utse yngre efterföljare och använd, där det är lämpligt, veteranisering för att skapa strukturer som annars utvecklas i gamla träd.",
     "sourceNumber": null
   },
   {
