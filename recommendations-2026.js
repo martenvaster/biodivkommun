@@ -359,5 +359,29 @@ window.BIODIV_ACTIONS = [
     "title": "Sammanställ en projektkatalog",
     "description": "Gör en lista med projektuppslag, gärna med synergier mellan biologisk mångfald och andra nyttor, och identifiera möjliga interna och externa finansiärer och projektägare.",
     "sourceNumber": null
+  },
+  {
+    "id": "th-partners-04",
+    "scope": "thematic",
+    "area": "partners",
+    "title": "Etablera en samverkansplattform",
+    "description": "Skapa ett forum för återkommande samarbete med markägare, föreningar, företag och andra relevanta aktörer. Formulera en gemensam agenda och former för att planera, genomföra och följa upp insatser.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-partners-05",
+    "scope": "thematic",
+    "area": "partners",
+    "title": "Utveckla mellankommunal samverkan",
+    "description": "Identifiera naturvårdsfrågor där samarbete över kommungränser behövs. Ta fram gemensamma prioriteringar, projekt och vid behov samverkansöverenskommelser.",
+    "sourceNumber": null
+  },
+  {
+    "id": "th-land-07",
+    "scope": "thematic",
+    "area": "land",
+    "title": "Integrera biologisk mångfald i gestaltningsprogram",
+    "description": "För in krav och principer för biologisk mångfald i gestaltningsprogram och säkerställ att de tillämpas i projekteringsskedet.",
+    "sourceNumber": null
   }
 ];
