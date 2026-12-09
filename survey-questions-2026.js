@@ -3,7 +3,7 @@ window.BIODIV_QUESTION_CATALOG = [
   {
     "id": "knowledge",
     "name": "Övergripande kunskap och underlag",
-    "intro": "Vilka natur- och miljöunderlag finns tillgängliga? Vi frågar inte hur ofta de används.",
+    "intro": "Vilka underlag om natur och biologisk mångfald finns tillgängliga. Observera att frågorna inte handlar om hur mycket de faktiskt används.",
     "questions": [
       {
         "id": "k1",
