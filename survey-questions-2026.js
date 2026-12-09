@@ -242,6 +242,13 @@ window.BIODIV_QUESTION_CATALOG = [
         "detail": "Exempelvis våtmarker, vattendragsåtgärder eller naturvårdande skötsel på annan mark. Utöver att administrera LONA-/LOVA-ansökningar.",
         "scale": "Stämmer helt och hållet – Stämmer inte",
         "maxScore": 4
+      },
+      {
+        "id": "c6",
+        "title": "Kommunen söker aktivt upp föreningar och/eller företag för att få dem att arbeta med biologisk mångfald.",
+        "detail": "Exempelvis vägsamfälligheter och golfklubbar.",
+        "scale": "Ofta – aldrig",
+        "maxScore": 4
       }
     ]
   }
