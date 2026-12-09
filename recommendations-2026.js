@@ -284,7 +284,7 @@ window.BIODIV_ACTIONS = [
     "id": "th-parks-03",
     "scope": "thematic",
     "area": "parks",
-    "title": "Utveckla en större variation av livsmiljöer",
+    "title": "Stöd för utveckling av större variation av livsmiljöer",
     "description": "Bygg upp kompetens, metodstöd och systemstöd inom driftorganisationen för att skapa eller utveckla miljöer som bidrar med variation, t.ex. bryn, ruderatmark och sandmiljöer.",
     "sourceNumber": null
   },
